@@ -36,6 +36,12 @@ def verify(archive: Path):
             [exe, "demo", "--out", output, "--excel"], cwd=folder, check=True
         )
         results = json.loads((output / "result.json").read_text(encoding="utf-8"))
+        assert (
+            json.loads((output / "config.json").read_text(encoding="utf-8"))[
+                "threshold"
+            ]
+            == 0.5
+        )
         assert results["settings"]["version"] == VERSION
         assert len(results["fixations"]) == 6
         assert [r["duration_ms"] for r in results["summary"]] == [

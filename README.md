@@ -83,7 +83,7 @@ python -m gazekit neon --raw runs/neon-input/raw --mapper runs/neon-input/mapper
 python -m gazekit analyze --input examples/synthetic.json --config examples/custom.json --out runs/custom
 ```
 
-Use new output paths on repeat runs. For overlays install `python -m pip install ".[video]"` and see [gaze-overlay](components/gaze-overlay/). The native [CLI packages](docs/CLI.md) include the Excel writer.
+Each run writes a reusable `config.json`. Pass it to `--config` with a fresh output directory to repeat the same settings. For overlays install `python -m pip install ".[video]"` and see [gaze-overlay](components/gaze-overlay/). The native [CLI packages](docs/CLI.md) include the Excel writer.
 
 ## Research scope
 

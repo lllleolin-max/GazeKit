@@ -63,6 +63,10 @@ def build() -> dict:
         "schema_version": 1,
         "version": version,
         "python": ">=3.10",
+        "schemas": {
+            "recording": "schemas/recording.schema.json",
+            "config": "schemas/config.schema.json",
+        },
         "components": components,
         "recipes": json.loads(
             (ROOT / "recipes/index.json").read_text(encoding="utf-8")

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lllleolin-max/GazeKit/main/schemas/recording.schema.json",
+  "title": "One normalized eye-tracking recording",
+  "description": "GazeKit interchange format. Cross-row ordering, event keys, landmark validity and time constraints are checked during analysis.",
+  "$defs": {
+    "timestamp": {
+      "type": "integer",
+      "description": "Integer nanoseconds, use a lossless JSON parser."
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_ns",
+        "section"
+      ],
+      "properties": {
+        "time_ns": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_ns",
+        "box",
+        "eye_a",
+        "eye_b"
+      ],
+      "properties": {
+        "time_ns": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eye_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eye_b": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enrichment": {
+          "type": "string"
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_ns",
+        "section",
+        "point"
+      ],
+      "properties": {
+        "time_ns": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fixation_id": {
+          "type": "string"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worn": {
+          "type": "boolean"
+        },
+        "blink": {
+          "type": "boolean"
+        },
+        "enrichment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "fixation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixation_id",
+        "section",
+        "start_ns",
+        "end_ns"
+      ],
+      "properties": {
+        "fixation_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start_ns": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "end_ns": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recording_id",
+    "frames",
+    "detections",
+    "samples",
+    "fixations"
+  ],
+  "properties": {
+    "recording_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 1
+    },
+    "detections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/detection"
+      },
+      "minItems": 0
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sample"
+      },
+      "minItems": 1
+    },
+    "fixations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixation"
+      },
+      "minItems": 0
+    }
+  }
+}

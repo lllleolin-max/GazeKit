@@ -52,6 +52,13 @@ python -m gazekit neon --raw runs/input/raw --mapper runs/input/mapper --out run
 
 Compare the two result.json files. They should agree on 15 samples, 12 valid, 6 fixations, 180 ms face duration and 60/120/120 ms eye sizes. Never use a participant recording as a test fixture. For another device, convert its export to the normalized format in an adapter. Keep device columns and file management outside geometry and voting.
 
+For a new adapter, check [recording fields](schemas/recording.schema.json) and [settings](schemas/config.schema.json). Validate a synthetic conversion before handling real data. This optional command checks the schema and runs one analysis without writing results.
+
+```sh
+python -m pip install ".[dev]"
+python tools/validate_inputs.py examples/synthetic.json --config examples/custom.json
+```
+
 ## 4. Protect experimental meaning
 
 - Identify the recording, raw section, fixation ID and interval before aggregating. Retain IDs as strings and timestamp values as integer ns. Carry every invalid sample as missing.

@@ -30,6 +30,7 @@ The default demo should yield 15 samples, 12 valid samples and 6 fixations. Face
 默认合成示例有 15 个采样点、12 个有效点和 6 次注视。全脸共 180 毫秒，小中大眼框分别为 60、120、120 毫秒。重叠区域会同时命中，不能相加作为全脸时长。
 
 - `result.json` contains settings, diagnostics, quality, decisions and summary tables.
+- `config.json` can be passed to `--config` for another run with the same settings.
 - `samples.jsonl` stores one alignment and hit record per raw sample.
 - `fixations.csv`, `summary.csv` and `eye_sizes.csv` are included for nonempty tables.
 - `--excel` adds `analysis.xlsx` with IDs and nanosecond timestamps stored as text.

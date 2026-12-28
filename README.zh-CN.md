@@ -25,7 +25,7 @@ python -m gazekit demo --out runs/demo --excel
 
 打开 `runs/demo/analysis.xlsx`。合成样例包含 15 个采样点、12 个有效点、6 次注视。全脸共 180 毫秒，小、中、大眼框分别为 60、120、120 毫秒。一次注视可以命中多个眼框，计算全脸时长时只计一次。
 
-查看 `result.json` 可核对实际参数和统计结果，`samples.jsonl` 每行对应一个原始采样点。重复运行时请指定新目录。
+查看 `result.json` 可核对实际参数和统计结果，`samples.jsonl` 每行对应一个原始采样点。重复运行时请指定新目录。要复用同一版本的全部参数，可传入 `--config runs/demo/config.json`。
 
 ## 按需提取
 
@@ -69,5 +69,7 @@ python -m gazekit analyze --input examples/synthetic.json --config examples/cust
 默认对齐上限 50 毫秒，检测与场景帧对齐上限 10 毫秒。每次注视的区域占比以有效采样数为分母，达到 50% 即可命中。脸内与脸外平票时归脸内。无有效采样与没有采样分别记录。时长按整次注视的起止时间差计算。
 
 分析前确认画面尺寸、时间基准、有效点条件与研究方法。多人跟踪依据几何位置和移动连续性，可能切换目标，需要人工复核。程序使用已有关键点和注视事件。真实数据、视频、个人档案与分析结果请保留在本地。
+
+接入其他设备时，可让 Agent 按[录制数据规范](schemas/recording.schema.json)与[配置规范](schemas/config.schema.json)生成 JSON。在源码仓库执行 `python -m pip install ".[dev]"` 后，使用 `python tools/validate_inputs.py examples/synthetic.json --config examples/custom.json` 校验格式并试算，无需写出结果文件。
 
 详见[统计口径](docs/METHODS.md)、[验证记录](docs/VALIDATION.md)、[贡献指南](CONTRIBUTING.md)和 [MIT 许可](LICENSE)。

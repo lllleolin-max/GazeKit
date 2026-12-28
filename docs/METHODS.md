@@ -4,6 +4,8 @@ The [reference analysis](../src/gazekit/analysis.py) implements independent face
 
 ## Input contract
 
+For an adapter, validate the [recording schema](../schemas/recording.schema.json) and [configuration schema](../schemas/config.schema.json) first. With the developer extra installed, run `python tools/validate_inputs.py examples/synthetic.json --config examples/custom.json`. This checks keys and types and performs one in-memory analysis. The core CLI can run without a JSON Schema library.
+
 Use one recording per call. All coordinate pairs are scene pixels ordered x then y, with origin at top left. All timestamps share one clock. Use integers in nanoseconds. Avoid tools that convert JSON numbers to floating point before parsing timestamps. JavaScript integrations need a lossless integer parser for large values.
 
 | Field | Contents |
@@ -53,6 +55,8 @@ A local AOI origin is the midpoint of the eye centers. Positive x goes right alo
 6. Compute fixation duration as (end_ns − start_ns) / 1,000,000 ms. Assign the whole duration once to each winning AOI. Include each classified fixation once in the denominator for duration_ratio. The sum of overlapping AOI durations can exceed the face duration. Never infer continuous dwell time from this total.
 
 ## Read the outputs
+
+- `config.json` stores the full set of replayable parameters. Pass it back with `--config` on the same version to reuse them.
 
 - `samples.jsonl` contains one row per input sample. A null hits field means unusable gaze. A false assigned flag means the sample did not enter a fixation accumulator.
 - `result.json` records the effective settings, quality counts, tracking diagnostics, per-fixation fields, duration summaries and nested eye-size comparisons. `no_samples` and `no_valid_gaze` are distinct. An undefined flag is null and a valid negative flag is 0.

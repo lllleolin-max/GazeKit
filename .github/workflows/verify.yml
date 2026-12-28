@@ -13,7 +13,7 @@ jobs:
             python: "3.10"
           - os: windows-latest
             python: "3.12"
-          - os: macos-latest
+          - os: macos-15
             python: "3.12"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
@@ -35,6 +35,7 @@ jobs:
           python -m pip install ".[dev,excel,video]"
           python -m ruff check .
           python tools/catalog.py --check
+          python tools/validate_inputs.py examples/synthetic.json --config examples/custom.json
           python -m unittest discover -s tests -v
           python tools/check_selections.py
           python tools/pick.py aoi-membership time-alignment fixation-voting --out runs/minimal

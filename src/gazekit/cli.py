@@ -59,6 +59,18 @@ def _export(args):
             encoding="utf-8",
             newline="\n",
         )
+        # Keep runtime provenance in result.json. Only replayable options belong
+        # in config.json so a later run can consume it verbatim.
+        replay = {
+            key: value
+            for key, value in result["settings"].items()
+            if key not in ("version", "detection_sync_ms")
+        }
+        (stage / "config.json").write_text(
+            json.dumps(replay, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
         tables = {
             "Fixations": result["fixations"],
             "Summary": result["summary"],

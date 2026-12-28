@@ -128,6 +128,23 @@ class TestRecipe(unittest.TestCase):
             self.assertEqual(main(args), 2)
             content = json.loads((dest / "result.json").read_text(encoding="utf8"))
             self.assertIn("inner", content["fixations"][0])
+            replay = Path(tmp) / "replay"
+            self.assertEqual(
+                main(
+                    [
+                        "demo",
+                        "--config",
+                        str(dest / "config.json"),
+                        "--out",
+                        str(replay),
+                    ]
+                ),
+                0,
+            )
+            self.assertEqual(
+                (dest / "result.json").read_bytes(),
+                (replay / "result.json").read_bytes(),
+            )
             self.assertEqual(content["settings"]["threshold"], 0.7)
             self.assertFalse((dest / "eye_sizes.csv").exists())
             self.assertEqual(
