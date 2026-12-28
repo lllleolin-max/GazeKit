@@ -10,6 +10,22 @@ from tools.pick import export, resolve
 
 
 class TestAgentWorkflow(unittest.TestCase):
+    def test_output_alias_and_bad_catalog_path(self):
+        catalog = json.loads(Path("catalog.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "nested").mkdir()
+            alias = root / "nested" / ".."
+            export(catalog, ["time-alignment"], alias / "ok")
+            self.assertTrue((root / "ok/src/gazekit/time_alignment.py").is_file())
+            entry = next(
+                c for c in catalog["components"] if c["id"] == "time-alignment"
+            )
+            entry["example"] = "../outside.py"
+            with self.assertRaisesRegex(ValueError, "outside the project"):
+                export(catalog, ["time-alignment"], alias / "unsafe")
+            self.assertFalse((root / "unsafe").exists())
+
     def test_catalog_closure_and_minimal_export(self):
         catalog = json.loads(Path("catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["version"], __version__)

@@ -65,6 +65,9 @@ def export(catalog: dict, ids: list[str], out: Path) -> dict:
     with TemporaryDirectory(dir=out.parent) as tmp:
         dest = Path(tmp) / "selection"
         dest.mkdir()
+        # The Windows runner can expose TEMP as a DOS short name and macOS
+        # may expose it via a symlink. Compare both sides in canonical form.
+        dest = dest.resolve(strict=True)
         for name in files:
             source = (ROOT / name).resolve()
             target = (dest / name).resolve()
