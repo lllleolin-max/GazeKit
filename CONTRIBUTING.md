@@ -1,5 +1,7 @@
 # Contributing a reusable component
 
+For the agent workflow see [the contribution review](skills/gazekit/references/contribute.md). Use an isolated checkout. Submit only generic, tested changes you have authority to share. Do not carry unpublished experimental details or commit history into a public contribution.
+
 Start from an experiment that needs the behavior. Isolate the numerical method from device formats, user interfaces and personal data. Add an adapter for new inputs or a recipe for study-specific choices.
 
 1. Create `src/gazekit/<module>.py` with explicit units, errors and a small public API. Keep optional imports local. Use relative imports for component dependencies.

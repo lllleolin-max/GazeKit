@@ -1,75 +1,93 @@
-# GazeKit · 眼动实验组件库
+# GazeKit · 用两步做一个眼动研究工具
 
-[English](README.md) · [Agent 组装指南](AGENTS.md) · [机器可读目录](catalog.json) · [下载与版本](https://github.com/lllleolin-max/GazeKit/releases)
+[English](README.md)　·　[给 Agent 的说明](AGENTS.md)　·　[现成的分析程序](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)
 
-GazeKit 把眼动实验中的时间对齐、动态兴趣区（AOI）、多区域命中、注视归属与导出拆成 11 个可单独使用的 Python 模块。你可以让 Agent 只取实验用得上的部分，也可以运行整条人脸注意分析流程。
+**把 Skill 装给你的 Agent，再把研究想法讲给它。** 比如，你想知道「阅读时，人们更常看哪一个词？」Agent 可以先做一个用模拟数据就能打开试用的程序，确认分析方法后再适配你的设备。
 
-核心计算使用 Python 3.10 及以上版本的标准库。全部计算在本地进行，示例数据为程序合成。
+这里的 **Agent** 指能在电脑上创建文件、运行程序的 AI 编程助手。**Skill** 是给助手的一套工作说明和配套工具。你不需要先学 Python、Git 或者弄清楚该选哪个组件。
 
-## 直接交给 Agent
+## 第一步　装一次，以后的项目都能用
 
-可以把下面这段话与实验需求一起发给代码 Agent。
+打开支持安装 Skill 的助手，例如 Codex。复制下面整段，像平时聊天一样发给它。**已经装过可以直接看第二步。**
 
-> 请读取 https://github.com/lllleolin-max/GazeKit 的 AGENTS.md 和 catalog.json，先说明本实验需要哪些组件、各组件的输入输出和缺失的实验专用逻辑。用 tools/pick.py 导出最小依赖集合，在新的环境中运行随附示例和测试，再接入我的数据。保留时间戳单位、无效采样、重叠区域和统计分母的定义。告诉我用了哪个版本、哪些参数，提供一组可以复算的合成结果。不要上传任何真实被试资料。
-
-## 跑通示例
-
-在新的 Python 环境中执行以下命令。只想试用软件的用户也可下载对应系统的命令行包，按照[中文启动说明](docs/CLI.md)操作。
-
-```sh
-git clone https://github.com/lllleolin-max/GazeKit.git
-cd GazeKit
-python -m pip install ".[excel]"
-python -m gazekit demo --out runs/demo --excel
+```text
+请把 GazeKit 安装成跨项目可用的个人 Skill，并开启眼动项目的自动匹配。
+来源是 https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
+请检查安装结果，确认能读到组件目录。已有同名 Skill 时先比较版本，保留我的修改。
+不需要连接我的研究数据，也不需要替我公开任何内容。
 ```
 
-打开 `runs/demo/analysis.xlsx`。合成样例包含 15 个采样点、12 个有效点、6 次注视。全脸共 180 毫秒，小、中、大眼框分别为 60、120、120 毫秒。一次注视可以命中多个眼框，计算全脸时长时只计一次。
+看到「已安装 gazekit」和成功读取的组件列表，就完成了。若助手提示需要重新加载，打开新对话继续。安装本身不需要你的被试资料或 GitHub 写入权限。
 
-查看 `result.json` 可核对实际参数和统计结果，`samples.jsonl` 每行对应一个原始采样点。重复运行时请指定新目录。要复用同一版本的全部参数，可传入 `--config runs/demo/config.json`。
+<details>
+<summary>助手只能导入 ZIP，或提示找不到 Skill？</summary>
 
-## 按需提取
+- 如果助手支持从压缩包安装，下载 [GazeKit Skill 压缩包](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip)。只导入这个包。需要选择文件夹时，解压后选包含 `SKILL.md` 的 `gazekit` 文件夹。
+- 能通过 GitHub 地址安装的助手可直接打开 [Skill 文件夹](skills/gazekit/)。不要把整个软件仓库当作 Skill 导入。
+- 如果助手无法写文件或运行程序，需要换到有这些能力的编程助手。若只是不支持永久安装，可以请它在本次任务中读取 [SKILL.md](skills/gazekit/SKILL.md) 和配套文件。
+- 如果暂时无法访问 GitHub，可把已有的 GazeKit 完整代码副本交给 Agent，要求它全程离线。它会说明用的是哪个版本。
 
-只提取人脸动态 AOI、时间对齐和注视投票时，先预览依赖，再导出到新的目录。
+</details>
 
-```sh
-python tools/pick.py --list
-python tools/pick.py aoi-membership time-alignment fixation-voting
-python tools/pick.py aoi-membership time-alignment fixation-voting --out ../my-gaze-kit
+## 第二步　用自己的话说你想研究什么
+
+在有权处理这个项目的工作目录里开始对话。用你习惯的语言描述即可。可以从下面这段改起。
+
+```text
+我想研究阅读时人们更常看左边的词还是右边的词。
+两边的词会换位置。我想按每一轮看左右各有多少个有效视线点，分别占多少。
+请先用模拟数据做一个能点开试用的小工具，给我一个表格，
+再用一个例子说明没追踪到的点是怎么处理的。
 ```
 
-工具会补齐 `face-geometry` 与 `dynamic-aoi`，一共 5 个模块。每个组件都附带源码、用法、方法说明、示例、测试与许可证。导出包和完整版都使用 `gazekit` 作为导入名，请在另一个独立环境中测试导出包。
+不知道设备型号、阈值或者数据格式也能开始。可以简单说「我还没有数据，先做一个例子」。如果你已经有实验方案，告诉它哪些规则必须保持不变。遇到会改变研究结论的歧义时，Agent 应解释差别，或先给出两种试算。
 
-```sh
-cd ../my-gaze-kit
-python -m pip install .
-python recipes/face_attention.py
-python -m unittest discover -s tests -v
-```
+**没自动触发？** 在需求前加上 `$gazekit`。不同助手对自动匹配的支持有所不同。
 
-| 实验问题 | 建议入口 |
+### 你应该拿到什么
+
+| 交付物 | 你可以怎样检查 |
 |---|---|
-| 屏幕上的词语切换时，视线对应哪个画面？ | [时间对齐](components/time-alignment/) · [阅读示例](recipes/screen_alignment.py) |
-| 头部旋转、远近变化后怎样重建区域？ | [人脸坐标](components/face-geometry/) · [动态区域](components/dynamic-aoi/) |
-| 多人画面中如何短时选择一个目标？ | [几何跟踪](components/face-tracking/) |
-| 左右眼框、双眼框能否同时命中？ | [独立命中](components/aoi-membership/) |
-| 改变注视阈值或眼框大小会怎样？ | [注视归属](components/fixation-voting/) · [区域敏感性](components/aoi-sensitivity/) · [阈值示例](recipes/threshold_sweep.py) |
-| 如何读取 Neon 导出并安排被试目录？ | [文件读取](components/neon-reader/) · [被试配对计划](components/participant-organizer/) |
-| 如何生成质检图、视频或 Excel？ | [叠加预览](components/gaze-overlay/) · [表格导出](components/excel-export/) |
+| 一个能实际试用的程序 | 有清楚的启动入口，能用模拟数据走完一遍 |
+| 一张看得懂的结果表 | 每一行代表什么、单位是什么、空白和 0 有什么区别，都有说明 |
+| 一份方法与复现记录 | 能区分你指定的规则、试跑假设、实际验证结果和待核实信息 |
+| 可重复使用的设置 | 换一批数据可以沿用相同规则，原始文件保持不变 |
 
-## 连接实验数据
+**用 5 个点核对一次。** 假设其中 2 个落在左词、1 个落在右词、1 个落在两个词以外，还有 1 个没有追踪到。如果分母是全部有效点，左词占 2/4，也就是 50%，右词占 1/4，也就是 25%。另有 25% 在词外。丢失的那个点单独报告。如果只算落在词上的点，左词的比例就变成 2/3。这个例子说明为什么需要把分母写清楚。
 
-回到完整仓库。先用合成数据生成一对 Neon 风格的输入目录，再把路径换成你保存在本地的单条录制。其他设备可按[输入规范](docs/METHODS.md)编写适配器。
+<details>
+<summary>换个研究问题，怎么跟 Agent 说？</summary>
 
-```sh
-python examples/make_neon.py runs/neon-input
-python -m gazekit neon --raw runs/neon-input/raw --mapper runs/neon-input/mapper --out runs/neon --excel
-python -m gazekit analyze --input examples/synthetic.json --config examples/custom.json --out runs/custom
-```
+**面对面互动**
 
-默认对齐上限 50 毫秒，检测与场景帧对齐上限 10 毫秒。每次注视的区域占比以有效采样数为分母，达到 50% 即可命中。脸内与脸外平票时归脸内。无有效采样与没有采样分别记录。时长按整次注视的起止时间差计算。
+> 我用 Neon 录了两个人的对话，有原始导出和 Face Mapper 数据。想按被试统计看眼睛和嘴部的时间。两个区域有时重叠，想在预览中检查有没有重复计算。请先用模拟数据演示，并说清楚是给整次注视归类，还是按每个视线点累计时间。
 
-分析前确认画面尺寸、时间基准、有效点条件与研究方法。多人跟踪依据几何位置和移动连续性，可能切换目标，需要人工复核。程序使用已有关键点和注视事件。真实数据、视频、个人档案与分析结果请保留在本地。
+**已有研究工具**
 
-接入其他设备时，可让 Agent 按[录制数据规范](schemas/recording.schema.json)与[配置规范](schemas/config.schema.json)生成 JSON。在源码仓库执行 `python -m pip install ".[dev]"` 后，使用 `python tools/validate_inputs.py examples/synthetic.json --config examples/custom.json` 校验格式并试算，无需写出结果文件。
+> 现有程序能算注视时长。我只想把每位被试的结果合并成一份 Excel，编号 007 的零要保留。请保留原有算法，并用一组已知答案说明改动前后的结果相同。
 
-详见[统计口径](docs/METHODS.md)、[验证记录](docs/VALIDATION.md)、[贡献指南](CONTRIBUTING.md)和 [MIT 许可](LICENSE)。
+**还没有开始收数据**
+
+> 我准备做图片选择任务。请先做一个能随机呈现图片、记录每轮开始和结束时间、用模拟视线回放的小程序。我还不确定会用哪台眼动仪，请列出以后接设备时要验证的部分。
+
+这些是需求示例。当前内置读取器支持 Neon 与 Face Mapper。其他设备需要按其导出格式适配。真正的实验时序、校准和设备精度需要在实验环境中核验。
+
+</details>
+
+## 研究方法和隐私
+
+- 先用模拟数据。不要把被试视频、身份表、原始眼动文件或未公开结果粘贴到公开仓库、工单或未经批准的聊天环境。涉及真实资料时，应确认助手、设备和存储位置符合项目的数据使用范围。
+- Agent 应记录设备和采样、校准、时间同步、兴趣区边界、缺失处理、排除与统计规则。没核实的信息保留为「待核实」。程序跑通只说明示例通过了相应检查。报告参考 [Dunn 等的眼动研究最低报告指南](https://doi.org/10.3758/s13428-023-02187-1)。
+- 有新的通用功能时，Agent 会判断它能否单独复用。公开版默认留在本地。只有获得明确授权、确认可以共享并通过审查后，才会向 GazeKit 提交供维护者审核的改动建议（PR）。它不会自动合并。
+- 对公开版用户，如果愿意以后贡献，可以一次性说明允许公开的账号、仓库和范围。随时可以说「这次只做本地版本」。
+
+<details>
+<summary>只想试试现成程序，不打算开发？</summary>
+
+打开[下载页](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)，选择与电脑对应的 Windows AMD64 或 macOS arm64 压缩包。它们是命令行分析工具。可以让 Agent 参照[中文启动说明](docs/CLI.md)帮你运行内置示例。它们和第一步的 Skill 安装包用途不同。
+
+示例包含 15 个视线采样点、12 个有效点、6 次注视。全脸时长应为 180 毫秒，三档眼框分别为 60、120、120 毫秒。同一次注视可以被不同眼框计入，全脸时长只算一次。
+
+</details>
+
+[组件与组装方法](AGENTS.md) · [统计口径](docs/METHODS.md) · [验证记录](docs/VALIDATION.md) · [参与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)
