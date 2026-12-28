@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "python": ">=3.10",
+  "components": [
+    {
+      "id": "aoi-membership",
+      "version": "0.1.0",
+      "description": "Classify a valid gaze into zero or more face-clipped regions.",
+      "use_when": [
+        "Preserve overlapping regions and distinguish missing observations from looks away."
+      ],
+      "entrypoints": [
+        "Membership"
+      ],
+      "requires": [
+        "dynamic-aoi",
+        "face-geometry"
+      ],
+      "packages": [],
+      "inputs": [
+        "validated regions",
+        "Face or None",
+        "gaze (x,y) in scene pixels or None"
+      ],
+      "outputs": [
+        "boolean mapping containing face, nonface and each region, or None"
+      ],
+      "limitations": [
+        "Pre-filter blinks and invalid gaze. Pass None for a missing face or point."
+      ],
+      "module": "gazekit.aoi_membership",
+      "source": "src/gazekit/aoi_membership.py",
+      "test": "tests/test_aoi_membership.py",
+      "manifest": "components/aoi-membership/component.yaml",
+      "example": "components/aoi-membership/example.py",
+      "readme": "components/aoi-membership/README.md",
+      "method": "components/aoi-membership/METHOD.md"
+    },
+    {
+      "id": "aoi-sensitivity",
+      "version": "0.1.0",
+      "description": "Compare nested eye regions on the same recording.",
+      "use_when": [
+        "Measure how expanding a region changes counts and fixation duration."
+      ],
+      "entrypoints": [
+        "eye_sizes",
+        "compare"
+      ],
+      "requires": [
+        "dynamic-aoi"
+      ],
+      "packages": [],
+      "inputs": [
+        "summary rows keyed by aoi_label",
+        "three nested regions named eye_small, eye_medium and eye_large"
+      ],
+      "outputs": [
+        "size rows with width_ipd, height_ipd, added_count and added_duration_ms"
+      ],
+      "limitations": [
+        "Descriptive sensitivity analysis only. Use one recording and the same threshold, target and valid gaze set."
+      ],
+      "module": "gazekit.aoi_sensitivity",
+      "source": "src/gazekit/aoi_sensitivity.py",
+      "test": "tests/test_aoi_sensitivity.py",
+      "manifest": "components/aoi-sensitivity/component.yaml",
+      "example": "components/aoi-sensitivity/example.py",
+      "readme": "components/aoi-sensitivity/README.md",
+      "method": "components/aoi-sensitivity/METHOD.md"
+    },
+    {
+      "id": "dynamic-aoi",
+      "version": "0.1.0",
+      "description": "Create and project moving rectangles relative to the eyes.",
+      "use_when": [
+        "Define custom, rotated or nested eye regions in a changing scene."
+      ],
+      "entrypoints": [
+        "Region",
+        "validate_regions"
+      ],
+      "requires": [
+        "face-geometry"
+      ],
+      "packages": [],
+      "inputs": [
+        "AOI name and signed bounds in interocular distances",
+        "Face for projection"
+      ],
+      "outputs": [
+        "Region with local contains() and pixel corners()"
+      ],
+      "limitations": [
+        "Projection does not clip to the face. Use aoi-membership before assigning gaze labels."
+      ],
+      "module": "gazekit.dynamic_aoi",
+      "source": "src/gazekit/dynamic_aoi.py",
+      "test": "tests/test_dynamic_aoi.py",
+      "manifest": "components/dynamic-aoi/component.yaml",
+      "example": "components/dynamic-aoi/example.py",
+      "readme": "components/dynamic-aoi/README.md",
+      "method": "components/dynamic-aoi/METHOD.md"
+    },
+    {
+      "id": "excel-export",
+      "version": "0.1.0",
+      "description": "Write multiple result tables to an Excel workbook.",
+      "use_when": [
+        "Export per-fixation and cross-participant tables while preserving IDs and timestamps."
+      ],
+      "entrypoints": [
+        "workbook"
+      ],
+      "requires": [],
+      "packages": [
+        "XlsxWriter>=3.1"
+      ],
+      "inputs": [
+        "new .xlsx path",
+        "sheet name to sequence of row dictionaries",
+        "optional region names"
+      ],
+      "outputs": [
+        "XLSX file with literal strings and highlighted region headers"
+      ],
+      "limitations": [
+        "Sheet names must be valid and unique. Excel cell and column limits apply. No macros, formulas or pre-existing workbook editing."
+      ],
+      "module": "gazekit.excel_export",
+      "source": "src/gazekit/excel_export.py",
+      "test": "tests/test_excel_export.py",
+      "manifest": "components/excel-export/component.yaml",
+      "example": "components/excel-export/example.py",
+      "readme": "components/excel-export/README.md",
+      "method": "components/excel-export/METHOD.md"
+    },
+    {
+      "id": "face-geometry",
+      "version": "0.1.0",
+      "description": "Transform scene pixels into face-relative coordinates and back.",
+      "use_when": [
+        "Map a gaze point once per face or project a local point into an image."
+      ],
+      "entrypoints": [
+        "Face"
+      ],
+      "requires": [],
+      "packages": [],
+      "inputs": [
+        "box in pixels [left, top, right, bottom]",
+        "two eye centers in pixels"
+      ],
+      "outputs": [
+        "Face, distance, center, midpoint, local coordinates, pixel coordinates"
+      ],
+      "limitations": [
+        "Requires two distinct visible eye centers. The axes describe the image plane, not anatomical left/right or 3D head pose."
+      ],
+      "module": "gazekit.face_geometry",
+      "source": "src/gazekit/face_geometry.py",
+      "test": "tests/test_face_geometry.py",
+      "manifest": "components/face-geometry/component.yaml",
+      "example": "components/face-geometry/example.py",
+      "readme": "components/face-geometry/README.md",
+      "method": "components/face-geometry/METHOD.md"
+    },
+    {
+      "id": "face-tracking",
+      "version": "0.1.0",
+      "description": "Select one short-term geometric face track among frame candidates.",
+      "use_when": [
+        "Choose a likely interaction partner using scene position and motion independently of gaze."
+      ],
+      "entrypoints": [
+        "Tracker",
+        "Tracking",
+        "Selection"
+      ],
+      "requires": [
+        "face-geometry"
+      ],
+      "packages": [],
+      "inputs": [
+        "scene size in pixels",
+        "strictly increasing integer frame times in ns",
+        "ordered Face candidates or None",
+        "optional event and section IDs"
+      ],
+      "outputs": [
+        "Selection(status, face, index, jump)"
+      ],
+      "limitations": [
+        "No identity recognition. The selected person can switch, especially after resets. Review multi-face frames."
+      ],
+      "module": "gazekit.face_tracking",
+      "source": "src/gazekit/face_tracking.py",
+      "test": "tests/test_face_tracking.py",
+      "manifest": "components/face-tracking/component.yaml",
+      "example": "components/face-tracking/example.py",
+      "readme": "components/face-tracking/README.md",
+      "method": "components/face-tracking/METHOD.md"
+    },
+    {
+      "id": "fixation-voting",
+      "version": "0.1.0",
+      "description": "Score existing fixations from independent hits and summarize durations.",
+      "use_when": [
+        "Recompute fixation labels at a different threshold without rereading video."
+      ],
+      "entrypoints": [
+        "Votes",
+        "Decision",
+        "summarize"
+      ],
+      "requires": [],
+      "packages": [],
+      "inputs": [
+        "region names",
+        "one mapping of booleans or None per assigned sample",
+        "threshold in (0,1]",
+        "positive integer fixation duration in ns for summary"
+      ],
+      "outputs": [
+        "Decision with label, flags, counts and ratios",
+        "one duration summary row per label"
+      ],
+      "limitations": [
+        "Uses existing event IDs and whole fixation duration. It does not detect fixations or integrate dwell from gaze intervals."
+      ],
+      "module": "gazekit.fixation_voting",
+      "source": "src/gazekit/fixation_voting.py",
+      "test": "tests/test_fixation_voting.py",
+      "manifest": "components/fixation-voting/component.yaml",
+      "example": "components/fixation-voting/example.py",
+      "readme": "components/fixation-voting/README.md",
+      "method": "components/fixation-voting/METHOD.md"
+    },
+    {
+      "id": "gaze-overlay",
+      "version": "0.1.0",
+      "description": "Draw face boxes, AOI polygons and gaze on images or video.",
+      "use_when": [
+        "Visually inspect calibration or make a silent qualitative review clip."
+      ],
+      "entrypoints": [
+        "draw",
+        "preview"
+      ],
+      "requires": [],
+      "packages": [
+        "Pillow>=10",
+        "av>=14"
+      ],
+      "inputs": [
+        "Pillow image or source video path",
+        "one annotation mapping per frame with box, polygons and gaze in pixels"
+      ],
+      "outputs": [
+        "new RGB image or silent constant-rate MP4"
+      ],
+      "limitations": [
+        "Visual QA only. The video does not preserve variable frame timing. No automatic gaze-to-frame selection."
+      ],
+      "module": "gazekit.gaze_overlay",
+      "source": "src/gazekit/gaze_overlay.py",
+      "test": "tests/test_gaze_overlay.py",
+      "manifest": "components/gaze-overlay/component.yaml",
+      "example": "components/gaze-overlay/example.py",
+      "readme": "components/gaze-overlay/README.md",
+      "method": "components/gaze-overlay/METHOD.md"
+    },
+    {
+      "id": "neon-reader",
+      "version": "0.1.0",
+      "description": "Read native Neon Timeseries and Face Mapper CSV exports.",
+      "use_when": [
+        "Load a single recording without requiring video, an Excel application or an eye tracker."
+      ],
+      "entrypoints": [
+        "load",
+        "rows"
+      ],
+      "requires": [],
+      "packages": [],
+      "inputs": [
+        "raw directory with world_timestamps.csv, gaze.csv, fixations.csv",
+        "mapper directory with gaze_on_face.csv and face_detections.csv or face_positions.csv"
+      ],
+      "outputs": [
+        "normalized recording dict with a one-pass samples iterator"
+      ],
+      "limitations": [
+        "Use original unpacked filenames. This adapter does not parse scene video, detect faces or reproduce cloud agreement tables."
+      ],
+      "module": "gazekit.neon_reader",
+      "source": "src/gazekit/neon_reader.py",
+      "test": "tests/test_neon_reader.py",
+      "manifest": "components/neon-reader/component.yaml",
+      "example": "components/neon-reader/example.py",
+      "readme": "components/neon-reader/README.md",
+      "method": "components/neon-reader/METHOD.md"
+    },
+    {
+      "id": "participant-organizer",
+      "version": "0.1.0",
+      "description": "Pair recording exports and plan participant folders without moving files.",
+      "use_when": [
+        "Check batch inputs and preserve numeric participant IDs with leading zeros."
+      ],
+      "entrypoints": [
+        "participant_number",
+        "plan",
+        "Pair"
+      ],
+      "requires": [],
+      "packages": [],
+      "inputs": [
+        "raw triples (recording_id, participant label, path)",
+        "mapper pairs (recording_id, path)",
+        "destination root"
+      ],
+      "outputs": [
+        "ordered Pair objects with proposed destinations"
+      ],
+      "limitations": [
+        "One recording per participant. The caller supplies verified recording IDs. The planner neither reads archives nor copies data."
+      ],
+      "module": "gazekit.participant_organizer",
+      "source": "src/gazekit/participant_organizer.py",
+      "test": "tests/test_participant_organizer.py",
+      "manifest": "components/participant-organizer/component.yaml",
+      "example": "components/participant-organizer/example.py",
+      "readme": "components/participant-organizer/README.md",
+      "method": "components/participant-organizer/METHOD.md"
+    },
+    {
+      "id": "time-alignment",
+      "version": "0.1.0",
+      "description": "Match a gaze or detection timestamp to one scene frame.",
+      "use_when": [
+        "Synchronize a stream recorded in integer nanoseconds with a sorted frame clock."
+      ],
+      "entrypoints": [
+        "Timeline",
+        "Match"
+      ],
+      "requires": [],
+      "packages": [],
+      "inputs": [
+        "strictly increasing frame times in ns",
+        "query timestamp in ns",
+        "inclusive maximum gap in ns"
+      ],
+      "outputs": [
+        "Match(index, time_ns, gap_ns) or None"
+      ],
+      "limitations": [
+        "A Timeline has no knowledge of raw sections, events or recording IDs. Check those after matching."
+      ],
+      "module": "gazekit.time_alignment",
+      "source": "src/gazekit/time_alignment.py",
+      "test": "tests/test_time_alignment.py",
+      "manifest": "components/time-alignment/component.yaml",
+      "example": "components/time-alignment/example.py",
+      "readme": "components/time-alignment/README.md",
+      "method": "components/time-alignment/METHOD.md"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "face-attention",
+      "description": "Project moving face AOIs and vote on one fixation.",
+      "requires": [
+        "aoi-membership",
+        "fixation-voting",
+        "time-alignment"
+      ],
+      "source": "recipes/face_attention.py"
+    },
+    {
+      "id": "screen-alignment",
+      "description": "Align screen word boxes without a face model.",
+      "requires": [
+        "time-alignment"
+      ],
+      "source": "recipes/screen_alignment.py"
+    },
+    {
+      "id": "threshold-sweep",
+      "description": "Score the same fixation at four thresholds.",
+      "requires": [
+        "fixation-voting"
+      ],
+      "source": "recipes/threshold_sweep.py"
+    }
+  ]
+}

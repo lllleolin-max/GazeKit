@@ -1,0 +1,10 @@
+id: "aoi-membership"
+version: "0.1.0"
+description: "Classify a valid gaze into zero or more face-clipped regions."
+use_when: ["Preserve overlapping regions and distinguish missing observations from looks away."]
+entrypoints: ["Membership"]
+requires: ["dynamic-aoi","face-geometry"]
+packages: []
+inputs: ["validated regions","Face or None","gaze (x,y) in scene pixels or None"]
+outputs: ["boolean mapping containing face, nonface and each region, or None"]
+limitations: ["Pre-filter blinks and invalid gaze. Pass None for a missing face or point."]

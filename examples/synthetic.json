@@ -1,0 +1,429 @@
+{
+  "recording_id": "synthetic",
+  "frames": [
+    {
+      "time_ns": 1800000000000000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000030000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000060000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000090000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000120000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000150000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000180000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000210000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000240000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000270000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000300000001,
+      "section": "raw"
+    },
+    {
+      "time_ns": 1800000000330000001,
+      "section": "raw"
+    }
+  ],
+  "detections": [
+    {
+      "time_ns": 1800000000000000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000030000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000060000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000090000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000120000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000150000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000180000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000240000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000270000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000300000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    },
+    {
+      "time_ns": 1800000000330000001,
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "eye_a": [
+        30,
+        40
+      ],
+      "eye_b": [
+        70,
+        40
+      ]
+    }
+  ],
+  "fixations": [
+    {
+      "section": "raw",
+      "fixation_id": "01",
+      "start_ns": 1800000000000000001,
+      "end_ns": 1800000000060000001
+    },
+    {
+      "section": "raw",
+      "fixation_id": "02",
+      "start_ns": 1800000000060000001,
+      "end_ns": 1800000000120000001
+    },
+    {
+      "section": "raw",
+      "fixation_id": "03",
+      "start_ns": 1800000000120000001,
+      "end_ns": 1800000000180000001
+    },
+    {
+      "section": "raw",
+      "fixation_id": "04",
+      "start_ns": 1800000000180000001,
+      "end_ns": 1800000000240000001
+    },
+    {
+      "section": "raw",
+      "fixation_id": "05",
+      "start_ns": 1800000000240000001,
+      "end_ns": 1800000000300000001
+    },
+    {
+      "section": "raw",
+      "fixation_id": "06",
+      "start_ns": 1800000000300000001,
+      "end_ns": 1800000000360000001
+    }
+  ],
+  "samples": [
+    {
+      "time_ns": 1800000000000000001,
+      "section": "raw",
+      "point": [
+        50,
+        40
+      ],
+      "fixation_id": "01",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000010000001,
+      "section": "raw",
+      "point": [
+        50,
+        40
+      ],
+      "fixation_id": "01",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000020000001,
+      "section": "raw",
+      "point": [
+        80,
+        40
+      ],
+      "fixation_id": "01",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000030000001,
+      "section": "raw",
+      "point": [
+        84,
+        40
+      ],
+      "fixation_id": "01",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000061000001,
+      "section": "raw",
+      "point": [
+        80,
+        40
+      ],
+      "fixation_id": "02",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000072000001,
+      "section": "raw",
+      "point": [
+        80,
+        40
+      ],
+      "fixation_id": "02",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000083000001,
+      "section": "raw",
+      "point": [
+        50,
+        40
+      ],
+      "fixation_id": "02",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000090000001,
+      "section": "raw",
+      "point": [
+        130,
+        40
+      ],
+      "fixation_id": "02",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000120000001,
+      "section": "raw",
+      "point": [
+        120,
+        40
+      ],
+      "fixation_id": "03",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000132000001,
+      "section": "raw",
+      "point": [
+        50,
+        40
+      ],
+      "fixation_id": "03",
+      "blink": true
+    },
+    {
+      "time_ns": 1800000000150000001,
+      "section": "raw",
+      "point": [
+        120,
+        40
+      ],
+      "fixation_id": "03",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000180000001,
+      "section": "raw",
+      "point": null,
+      "fixation_id": "04",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000210000001,
+      "section": "raw",
+      "point": [
+        50,
+        40
+      ],
+      "fixation_id": "04",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000300000001,
+      "section": "raw",
+      "point": [
+        50,
+        78
+      ],
+      "fixation_id": "06",
+      "blink": false
+    },
+    {
+      "time_ns": 1800000000330000001,
+      "section": "raw",
+      "point": [
+        55,
+        81
+      ],
+      "fixation_id": "06",
+      "blink": false
+    }
+  ]
+}

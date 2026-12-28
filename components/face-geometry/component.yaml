@@ -1,0 +1,10 @@
+id: "face-geometry"
+version: "0.1.0"
+description: "Transform scene pixels into face-relative coordinates and back."
+use_when: ["Map a gaze point once per face or project a local point into an image."]
+entrypoints: ["Face"]
+requires: []
+packages: []
+inputs: ["box in pixels [left, top, right, bottom]","two eye centers in pixels"]
+outputs: ["Face, distance, center, midpoint, local coordinates, pixel coordinates"]
+limitations: ["Requires two distinct visible eye centers. The axes describe the image plane, not anatomical left/right or 3D head pose."]

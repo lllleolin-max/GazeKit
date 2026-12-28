@@ -1,0 +1,10 @@
+id: "aoi-sensitivity"
+version: "0.1.0"
+description: "Compare nested eye regions on the same recording."
+use_when: ["Measure how expanding a region changes counts and fixation duration."]
+entrypoints: ["eye_sizes","compare"]
+requires: ["dynamic-aoi"]
+packages: []
+inputs: ["summary rows keyed by aoi_label","three nested regions named eye_small, eye_medium and eye_large"]
+outputs: ["size rows with width_ipd, height_ipd, added_count and added_duration_ms"]
+limitations: ["Descriptive sensitivity analysis only. Use one recording and the same threshold, target and valid gaze set."]

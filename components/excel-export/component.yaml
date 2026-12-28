@@ -1,0 +1,10 @@
+id: "excel-export"
+version: "0.1.0"
+description: "Write multiple result tables to an Excel workbook."
+use_when: ["Export per-fixation and cross-participant tables while preserving IDs and timestamps."]
+entrypoints: ["workbook"]
+requires: []
+packages: ["XlsxWriter>=3.1"]
+inputs: ["new .xlsx path","sheet name to sequence of row dictionaries","optional region names"]
+outputs: ["XLSX file with literal strings and highlighted region headers"]
+limitations: ["Sheet names must be valid and unique. Excel cell and column limits apply. No macros, formulas or pre-existing workbook editing."]

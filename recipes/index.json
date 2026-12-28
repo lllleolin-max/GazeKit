@@ -1,0 +1,28 @@
+[
+  {
+    "id": "face-attention",
+    "description": "Project moving face AOIs and vote on one fixation.",
+    "requires": [
+      "aoi-membership",
+      "fixation-voting",
+      "time-alignment"
+    ],
+    "source": "recipes/face_attention.py"
+  },
+  {
+    "id": "screen-alignment",
+    "description": "Align screen word boxes without a face model.",
+    "requires": [
+      "time-alignment"
+    ],
+    "source": "recipes/screen_alignment.py"
+  },
+  {
+    "id": "threshold-sweep",
+    "description": "Score the same fixation at four thresholds.",
+    "requires": [
+      "fixation-voting"
+    ],
+    "source": "recipes/threshold_sweep.py"
+  }
+]

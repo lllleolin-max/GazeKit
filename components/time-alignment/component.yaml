@@ -1,0 +1,10 @@
+id: "time-alignment"
+version: "0.1.0"
+description: "Match a gaze or detection timestamp to one scene frame."
+use_when: ["Synchronize a stream recorded in integer nanoseconds with a sorted frame clock."]
+entrypoints: ["Timeline","Match"]
+requires: []
+packages: []
+inputs: ["strictly increasing frame times in ns","query timestamp in ns","inclusive maximum gap in ns"]
+outputs: ["Match(index, time_ns, gap_ns) or None"]
+limitations: ["A Timeline has no knowledge of raw sections, events or recording IDs. Check those after matching."]

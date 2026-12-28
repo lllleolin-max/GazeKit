@@ -1,0 +1,10 @@
+id: "dynamic-aoi"
+version: "0.1.0"
+description: "Create and project moving rectangles relative to the eyes."
+use_when: ["Define custom, rotated or nested eye regions in a changing scene."]
+entrypoints: ["Region","validate_regions"]
+requires: ["face-geometry"]
+packages: []
+inputs: ["AOI name and signed bounds in interocular distances","Face for projection"]
+outputs: ["Region with local contains() and pixel corners()"]
+limitations: ["Projection does not clip to the face. Use aoi-membership before assigning gaze labels."]

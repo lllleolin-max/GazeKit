@@ -1,0 +1,10 @@
+id: "fixation-voting"
+version: "0.1.0"
+description: "Score existing fixations from independent hits and summarize durations."
+use_when: ["Recompute fixation labels at a different threshold without rereading video."]
+entrypoints: ["Votes","Decision","summarize"]
+requires: []
+packages: []
+inputs: ["region names","one mapping of booleans or None per assigned sample","threshold in (0,1]","positive integer fixation duration in ns for summary"]
+outputs: ["Decision with label, flags, counts and ratios","one duration summary row per label"]
+limitations: ["Uses existing event IDs and whole fixation duration. It does not detect fixations or integrate dwell from gaze intervals."]

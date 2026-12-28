@@ -1,0 +1,10 @@
+id: "neon-reader"
+version: "0.1.0"
+description: "Read native Neon Timeseries and Face Mapper CSV exports."
+use_when: ["Load a single recording without requiring video, an Excel application or an eye tracker."]
+entrypoints: ["load","rows"]
+requires: []
+packages: []
+inputs: ["raw directory with world_timestamps.csv, gaze.csv, fixations.csv","mapper directory with gaze_on_face.csv and face_detections.csv or face_positions.csv"]
+outputs: ["normalized recording dict with a one-pass samples iterator"]
+limitations: ["Use original unpacked filenames. This adapter does not parse scene video, detect faces or reproduce cloud agreement tables."]

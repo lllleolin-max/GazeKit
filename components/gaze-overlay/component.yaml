@@ -1,0 +1,10 @@
+id: "gaze-overlay"
+version: "0.1.0"
+description: "Draw face boxes, AOI polygons and gaze on images or video."
+use_when: ["Visually inspect calibration or make a silent qualitative review clip."]
+entrypoints: ["draw","preview"]
+requires: []
+packages: ["Pillow>=10","av>=14"]
+inputs: ["Pillow image or source video path","one annotation mapping per frame with box, polygons and gaze in pixels"]
+outputs: ["new RGB image or silent constant-rate MP4"]
+limitations: ["Visual QA only. The video does not preserve variable frame timing. No automatic gaze-to-frame selection."]

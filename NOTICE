@@ -1,0 +1,11 @@
+GazeKit
+Copyright (c) 2026 GazeKit contributors
+
+The alignment, face geometry, tracking, independent AOI, fixation, sensitivity,
+participant handling, overlay and export methods are adapted from Step C+
+AOI Studio 4.0.0, which builds on Pupil Labs' gaze-on-facial-landmarks.
+Upstream: https://github.com/pupil-labs/gaze-on-facial-landmarks
+Copyright Pupil Labs GmbH. See LICENSE for the retained MIT terms.
+
+GazeKit is independent of Pupil Labs. Example data are synthetic.
+No endorsement or scientific validation by the upstream authors is implied.

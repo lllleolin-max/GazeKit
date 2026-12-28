@@ -1,0 +1,10 @@
+id: "face-tracking"
+version: "0.1.0"
+description: "Select one short-term geometric face track among frame candidates."
+use_when: ["Choose a likely interaction partner using scene position and motion independently of gaze."]
+entrypoints: ["Tracker","Tracking","Selection"]
+requires: ["face-geometry"]
+packages: []
+inputs: ["scene size in pixels","strictly increasing integer frame times in ns","ordered Face candidates or None","optional event and section IDs"]
+outputs: ["Selection(status, face, index, jump)"]
+limitations: ["No identity recognition. The selected person can switch, especially after resets. Review multi-face frames."]

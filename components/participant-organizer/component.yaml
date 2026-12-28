@@ -1,0 +1,10 @@
+id: "participant-organizer"
+version: "0.1.0"
+description: "Pair recording exports and plan participant folders without moving files."
+use_when: ["Check batch inputs and preserve numeric participant IDs with leading zeros."]
+entrypoints: ["participant_number","plan","Pair"]
+requires: []
+packages: []
+inputs: ["raw triples (recording_id, participant label, path)","mapper pairs (recording_id, path)","destination root"]
+outputs: ["ordered Pair objects with proposed destinations"]
+limitations: ["One recording per participant. The caller supplies verified recording IDs. The planner neither reads archives nor copies data."]

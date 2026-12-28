@@ -1,0 +1,55 @@
+name: Verify GazeKit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check the standard-library installation
+        run: |
+          python -m pip install .
+          python -m gazekit demo --out runs/base
+          python -m unittest discover -s tests -v
+      - name: Verify optional integrations and agent selections
+        run: |
+          python -m pip install ".[dev,excel,video]"
+          python -m ruff check .
+          python tools/catalog.py --check
+          python -m unittest discover -s tests -v
+          python tools/check_selections.py
+          python tools/pick.py aoi-membership time-alignment fixation-voting --out runs/minimal
+      - name: Assemble a wheel on Linux
+        if: runner.os == 'Linux'
+        run: python -m pip wheel . --no-deps -w dist
+      - name: Build native CLI, extract, launch and inspect JSON, CSV and Excel
+        if: runner.os != 'Linux'
+        run: |
+          python -m pip install "pyinstaller>=6.12,<7"
+          python tools/build_bundle.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GazeKit-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
