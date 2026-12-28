@@ -1,6 +1,6 @@
 # Contributing a reusable component
 
-For the agent workflow see [the contribution review](skills/gazekit/references/contribute.md). Use an isolated checkout. Submit only generic, tested changes you have authority to share. Do not carry unpublished experimental details or commit history into a public contribution.
+For the agent workflow follow [the contribution decision](skills/gazekit/references/contribute.md). Check the catalog, implementation and open pull requests first. Demonstrate two different uses for a new capability or reproduce a specific problem for a fix. Keep local choices and duplicates out of PRs. If evidence, verification, rights, privacy or authorization are unresolved, retain the candidate locally. Use an isolated checkout and only synthetic fixtures. Do not carry unpublished experimental details or commit history into a public contribution.
 
 Start from an experiment that needs the behavior. Isolate the numerical method from device formats, user interfaces and personal data. Add an adapter for new inputs or a recipe for study-specific choices.
 

@@ -4,7 +4,7 @@ Use this guide to build the application and produce a short methods note the res
 
 ## Before measuring
 
-Describe one concrete example in the researcher's language. For example, “For each participant and trial, are we counting the first time the gaze enters the word or adding all visits?” If that difference matters and no protocol settles it, make both visible in a prototype or ask the single consequential question. For planning, use illustrative defaults and mark them provisional. Use the prespecified approach for confirmatory results. After inspecting outcomes, label new choices exploratory and preserve the original and changed analyses separately. Never tune parameters to obtain a desired effect.
+Use [the clarification and review workflow](review.md). Ask the researcher directly about unanswered choices that affect the result. For example, “For each participant and trial, are we counting the first time the gaze enters the word or adding all visits?” Follow up with a concrete example if ambiguity remains. For planning, mark illustrative settings provisional. Use the prespecified approach for confirmatory results. After inspecting outcomes, label new choices exploratory and preserve the original and changed analyses separately. Never tune parameters to obtain a desired effect.
 
 Report verified details when available. Label unknowns rather than inventing values. [Dunn et al., 2024, Minimal reporting guideline for research involving eye tracking (2023 edition)](https://doi.org/10.3758/s13428-023-02187-1) is a reporting reference. The following synthesis adds GazeKit-specific reproducibility practices. It is neither a certification nor a universal choice of algorithm or cutoff.
 

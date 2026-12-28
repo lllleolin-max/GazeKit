@@ -2,18 +2,19 @@
 
 **An eye-tracking research tool starts with two things. Give your coding assistant the skill once, then describe your idea.**
 
-**[中文研究者入口 · 复制两段话就能开始](README.zh-CN.md)**　·　[Skill download](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
+**[中文研究者入口 · 复制两段话就能开始](README.zh-CN.md)**　·　[Current skill](skills/gazekit/)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
 
 Imagine you want to know which word people look at while reading. You can ask for a small app that opens with practice data, counts the looks and saves a table. Your assistant finds suitable components, writes the missing parts and checks the answers. You do not need to choose a programming language or install the analysis library yourself.
 
 ## 1. Give your assistant the skill
 
-A **skill** is a set of instructions and tools for an AI assistant that can create files and run programs on your computer. In a compatible coding assistant such as Codex, **copy this message into the chat**. If GazeKit is already installed, skip ahead.
+A **skill** is a set of instructions and tools for an AI assistant that can create files and run programs on your computer. In a compatible coding assistant such as Codex, **copy this message into the chat** to install or update the skill. If you already have the version with adversarial review and PR decisions, skip ahead.
 
 ```text
 Install the GazeKit skill for my account across projects.
 Use https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
 Enable automatic matching for eye-tracking development and check that the catalog loads.
+Check for adversarial review and PR decision support. Tell me if either is missing.
 Preserve local edits if it is already installed. Do not access study data or publish anything.
 ```
 
@@ -22,7 +23,7 @@ The assistant should confirm installation and report which components it can rea
 <details>
 <summary>My assistant accepts files instead of links</summary>
 
-Use the [skill ZIP](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip) if your assistant supports skill imports. If it needs a folder, extract the archive and select the `gazekit` folder containing SKILL.md. The [source folder](skills/gazekit/) is available for inspection.
+For the two review passes and PR decision described here, ask your assistant to package the current [skill folder](skills/gazekit/) as a ZIP. Import just the `gazekit` folder containing SKILL.md. The [earlier 1.0 ZIP](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip) predates these checks.
 
 If permanent installation is unavailable, ask your assistant to read [SKILL.md](skills/gazekit/SKILL.md) and its supporting files for this project. A chat assistant without file access or code execution can discuss the idea but needs a coding environment to build it.
 
@@ -40,6 +41,10 @@ Make a tool I can open and try with invented data. Give me a table and show how 
 
 You can start without a device or data. If you have a protocol, say which rules must stay fixed. If the assistant misses the skill, add `$gazekit` before your request.
 
+**Before building**, the assistant asks one to three questions at a time about choices that change the result. For example, when words swap places, should the table follow the word or the screen position? Already answered questions can be skipped. If you are unsure, ask to see both choices on practice data. Open choices remain provisional.
+
+**After building**, the assistant tries to catch a plausible mistake. For a word that changes at 100 ms, it should predict which word appears at 99 and 100 ms, run the program and check the exported table. A test should detect an implementation that shows the new word too early.
+
 <details>
 <summary>中文示例 · 第一次安装和日常使用</summary>
 
@@ -49,6 +54,7 @@ You can start without a device or data. If you have a protocol, say which rules 
 请把 GazeKit 安装成跨项目可用的个人 Skill，并开启眼动项目的自动匹配。
 来源是 https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
 请检查安装结果，确认能读到组件目录。已有同名 Skill 时先比较版本，保留我的修改。
+请确认装好的版本包含反例审查和是否提交 PR 的判断。缺少时请说明。
 不需要连接我的研究数据，也不需要替我公开任何内容。
 ```
 
@@ -72,6 +78,7 @@ You can start without a device or data. If you have a protocol, say which rules 
 | A working tool | You can launch it and run a practice case before using participant data. |
 | A readable output | Each row, unit and missing value is explained. |
 | A methods note | You can tell your own decisions apart from trial assumptions and observations. |
+| A short review | You know what could mislead you, which predictions matched and which limits remain. |
 | Repeatable settings | You can apply the same rules again while keeping the original files intact. |
 
 **Check a percentage by hand.** Suppose 2 gaze samples land on the left word, 1 on the right word, 1 outside both and 1 is lost. The left word gets 2 of 4 valid samples, or 50%. Counting only points on words gives 2 of 3, or about 67%. Ask your assistant to name the denominator and report the missing sample separately.
@@ -101,7 +108,17 @@ Start with invented data. Keep recordings, identity keys, gaze traces and unpubl
 
 The skill asks for documented methods, explicit assumptions, quality checks and reproducible settings. Its reporting guidance draws on [Dunn et al. (2024)](https://doi.org/10.3758/s13428-023-02187-1). A passing example tests the implementation. The researcher still needs to evaluate whether the measure answers the scientific question.
 
-At the end, the assistant considers which improvements could help other projects. A public installation keeps contributions local by default. With explicit authorization and a rights and privacy review, the assistant can propose a tested generic change in a draft pull request for the maintainers to review. It never merges automatically.
+### Will my project go on GitHub?
+
+Installing the skill grants no publishing rights. The project, recordings and actual results stay local. For each possible improvement the assistant gives one [contribution decision](skills/gazekit/references/contribute.md) and a reason.
+
+| Decision | Example |
+|---|---|
+| No PR | A lab-specific layout, an existing feature, a duplicate pull request or a local-only instruction. |
+| Local candidate | A promising improvement still lacks a second use, test evidence, a reliable method or permission. |
+| Draft pull request | A distinct change works in two settings, or fixes a reproducible problem. Rights, privacy, authorization, compatibility, tests and both reviews are verified. |
+
+Synthetic examples can demonstrate a second use. A bug fix needs only a reproducible problem and a verified correction. The assistant updates a matching authorized draft instead of creating a duplicate. It never merges automatically. Your app works regardless of the contribution decision.
 
 ## Explore the toolkit
 

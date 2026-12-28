@@ -1,0 +1,39 @@
+{
+  "kind": "component",
+  "scope": "unknown",
+  "need": "",
+  "uses": [],
+  "reproducer": "",
+  "upstream": {
+    "status": "unknown",
+    "base": "",
+    "evidence": ""
+  },
+  "checks": {
+    "rights": {
+      "state": "unknown",
+      "evidence": ""
+    },
+    "privacy": {
+      "state": "unknown",
+      "evidence": ""
+    },
+    "authorization": {
+      "state": "unknown",
+      "evidence": ""
+    },
+    "compatibility": {
+      "state": "unknown",
+      "evidence": ""
+    },
+    "tests": {
+      "state": "unknown",
+      "evidence": ""
+    },
+    "adversarial_review": {
+      "state": "unknown",
+      "evidence": ""
+    }
+  },
+  "tree": ""
+}
