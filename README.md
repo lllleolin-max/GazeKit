@@ -1,20 +1,21 @@
 # GazeKit
 
-**An eye-tracking research tool starts with two things. Give your coding assistant the skill once, then describe your idea.**
+**English** · [简体中文](README.zh-CN.md)　·　[Current skill](skills/gazekit/)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
 
-**[中文研究者入口 · 复制两段话就能开始](README.zh-CN.md)**　·　[Current skill](skills/gazekit/)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
+**Install the skill once. Then describe the eye-tracking tool you want.**
 
 Imagine you want to know which word people look at while reading. You can ask for a small app that opens with practice data, counts the looks and saves a table. Your assistant finds suitable components, writes the missing parts and checks the answers. You do not need to choose a programming language or install the analysis library yourself.
 
 ## 1. Give your assistant the skill
 
-A **skill** is a set of instructions and tools for an AI assistant that can create files and run programs on your computer. In a compatible coding assistant such as Codex, **copy this message into the chat** to install or update the skill. If you already have the version with adversarial review and PR decisions, skip ahead.
+A **skill** is a set of instructions and tools for an AI assistant that can create files and run programs on your computer. In a compatible coding assistant such as Codex, **copy this message into the chat** to install or update the skill. If you already have the version with bilingual reports, adversarial review and PR decisions, skip ahead.
 
 ```text
 Install the GazeKit skill for my account across projects.
-Use https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
+Use skills/gazekit in https://github.com/lllleolin-max/GazeKit on main.
+If main lacks bilingual reports, use the verified head of draft PR #1 in this same repository.
 Enable automatic matching for eye-tracking development and check that the catalog loads.
-Check for adversarial review and PR decision support. Tell me if either is missing.
+Verify English and Chinese reports, adversarial review and PR decisions using synthetic data.
 Preserve local edits if it is already installed. Do not access study data or publish anything.
 ```
 
@@ -23,7 +24,7 @@ The assistant should confirm installation and report which components it can rea
 <details>
 <summary>My assistant accepts files instead of links</summary>
 
-For the two review passes and PR decision described here, ask your assistant to package the current [skill folder](skills/gazekit/) as a ZIP. Import just the `gazekit` folder containing SKILL.md. The [earlier 1.0 ZIP](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip) predates these checks.
+For bilingual reports, the two review passes and PR decision described here, ask your assistant to package the current [skill folder](skills/gazekit/) as a ZIP. Import just the `gazekit` folder containing SKILL.md. The [earlier 1.0 ZIP](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip) predates these checks.
 
 If permanent installation is unavailable, ask your assistant to read [SKILL.md](skills/gazekit/SKILL.md) and its supporting files for this project. A chat assistant without file access or code execution can discuss the idea but needs a coding environment to build it.
 
@@ -45,31 +46,11 @@ You can start without a device or data. If you have a protocol, say which rules 
 
 **After building**, the assistant tries to catch a plausible mistake. For a word that changes at 100 ms, it should predict which word appears at 99 and 100 ms, run the program and check the exported table. A test should detect an implementation that shows the new word too early.
 
-<details>
-<summary>中文示例 · 第一次安装和日常使用</summary>
+### Can I use Chinese?
 
-**首次安装**，把下面这段发给编程助手。
+Yes. Ask in Chinese to discuss your study in Chinese. New interfaces and reports start in English. Switch the interface with **English / 简体中文** or tell the assistant what you need. For example, “Ask me in Chinese and give me both versions of the report.” You can switch languages without changing trial IDs, units, raw data or analysis rules. The experiment stimuli stay as designed.
 
-```text
-请把 GazeKit 安装成跨项目可用的个人 Skill，并开启眼动项目的自动匹配。
-来源是 https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
-请检查安装结果，确认能读到组件目录。已有同名 Skill 时先比较版本，保留我的修改。
-请确认装好的版本包含反例审查和是否提交 PR 的判断。缺少时请说明。
-不需要连接我的研究数据，也不需要替我公开任何内容。
-```
-
-**之后直接讲你的研究想法。** 例如，下面是一个阅读任务。
-
-```text
-我想研究阅读时人们更常看左边的词还是右边的词。
-两边的词会换位置。我想按每一轮看左右各有多少个有效视线点，分别占多少。
-请先用模拟数据做一个能点开试用的小工具，给我一个表格，
-再用一个例子说明没追踪到的点是怎么处理的。
-```
-
-[打开完整中文指南](README.zh-CN.md)，查看面对面互动、批量处理和实验设计示例。
-
-</details>
+[简体中文使用说明](README.zh-CN.md) · 可以直接说「用中文问我，报告给中英文两版」。
 
 ## What should you get back?
 

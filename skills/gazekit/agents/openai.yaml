@@ -1,7 +1,7 @@
 interface:
-  display_name: "GazeKit · 眼动实验开发"
-  short_description: "先问清研究需求，用反例审查方法和程序，再交付可复现的眼动工具"
-  default_prompt: "请用 $gazekit 帮我做眼动研究工具。先问清会影响结果的选择，用反例核对方法，再给我可以试用的程序。"
+  display_name: "GazeKit · Eye Tracking"
+  short_description: "Build and test eye-tracking tools in English or 简体中文"
+  default_prompt: "Use $gazekit to clarify my research question, build an eye-tracking tool and check it with a counterexample."
 
 policy:
   allow_implicit_invocation: true

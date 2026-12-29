@@ -93,6 +93,177 @@ class TestAdversarialReview(unittest.TestCase):
         bad = self.check(self.compute(include_missing=True), code=1)
         self.assertEqual([r["status"] for r in bad["cases"]], ["matched_rival"] * 2)
 
+    def test_review_language_does_not_change_a_verdict_or_an_observation(self):
+        self.plan["decisions"][0].update(state="open", question="Which denominator?")
+        self.plan["cases"][0].update(
+            expected=["007", "提示", 0.5], rival=["7", "提示", 0.4]
+        )
+        self.prepare()
+        observed = self.root / "observed.json"
+        observed.write_text(
+            json.dumps(
+                {
+                    "plan_sha256": self.digest,
+                    "run": "offline check",
+                    "actual": {"left_share": ["007", "提示", 0.5], "all_missing": None},
+                }
+            ),
+            encoding="utf-8",
+        )
+        labels = self.root / "labels.json"
+        labels.write_text(
+            json.dumps(
+                {
+                    "Which denominator?": "分母选哪一个？",
+                    self.plan["goal"]: "合成试算。",
+                }
+            ),
+            encoding="utf-8",
+        )
+        args = ["verify", self.locked, observed]
+        baseline = self.invoke(*args, code=1)
+        english = self.invoke(*args, "--lang", "en", code=1)
+        chinese = self.invoke(*args, "--lang", "zh", "--zh-text", labels, code=1)
+        paired = self.invoke(*args, "--lang", "both", "--zh-text", labels, code=1)
+        self.assertEqual(
+            (baseline / "review.md").read_bytes(), (english / "review.md").read_bytes()
+        )
+        for dest in [english, chinese, paired]:
+            self.assertEqual(
+                (dest / "review.json").read_bytes(),
+                (baseline / "review.json").read_bytes(),
+            )
+        en = (paired / "review.md").read_text(encoding="utf-8")
+        zh = (paired / "review.zh-CN.md").read_text(encoding="utf-8")
+        self.assertIn("Which denominator?", en)
+        self.assertIn("分母选哪一个？", zh)
+        self.assertIn("合成试算。", zh)
+        self.assertNotIn("Which denominator?", zh)
+        self.assertIn("(review.zh-CN.md)", en)
+        self.assertIn("(review.md)", zh)
+        self.assertFalse((chinese / "review.zh-CN.md").exists())
+        for value in [en, zh]:
+            self.assertIn("needs_clarification", value)
+            self.assertIn(self.digest, value)
+            self.assertIn('["007", "提示", 0.5]', value)
+
+    def test_invalid_language_and_translation_keys_cannot_edit_evidence(self):
+        self.prepare()
+        observed = self.root / "observed.json"
+        observed.write_text(
+            json.dumps(
+                {"plan_sha256": self.digest, "run": "Check", "actual": self.compute()}
+            ),
+            encoding="utf-8",
+        )
+        labels = self.root / "labels.json"
+        labels.write_text(
+            json.dumps({"0.5": "0.8", "matched": "failed"}), encoding="utf-8"
+        )
+        for extra in [
+            ("--lang", "both", "--zh-text", labels),
+            ("--lang", "fr"),
+            ("--zh-text", labels),
+        ]:
+            dest = self.invoke("verify", self.locked, observed, *extra, code=2)
+            self.assertFalse(dest.exists())
+
+    def test_translation_checklist_preserves_a_failed_scientific_check(self):
+        self.prepare()
+        observed = self.root / "observed.json"
+        observed.write_text(
+            json.dumps(
+                {
+                    "plan_sha256": self.digest,
+                    "run": "demo",
+                    "actual": self.compute(include_missing=True),
+                }
+            ),
+            encoding="utf-8",
+        )
+        args = ["verify", self.locked, observed, "--lang", "both"]
+        first = self.invoke(*args, code=1)
+        template = first / "zh-text.pending.json"
+        missing = json.loads(template.read_text(encoding="utf-8"))
+        self.assertEqual(len(missing), 5)
+        self.assertTrue(all(value == "" for value in missing.values()))
+        self.assertNotIn("demo", missing)
+        self.assertNotIn("matched_rival", missing)
+        self.assertIn(
+            "译文待核对", (first / "review.zh-CN.md").read_text(encoding="utf-8")
+        )
+        self.invoke(*args, "--zh-text", template, code=2)
+        localized = {self.plan["goal"]: "模拟有效点占比。"}
+        for case, risk, fixture in zip(
+            self.plan["cases"],
+            ("计入丢失点会低估比例。", "丢失不代表零注视。"),
+            (
+                "2 个左侧命中点、1 个右侧点、1 个词外点、1 个丢失点。",
+                "2 个点都没有有效视线。",
+            ),
+            strict=True,
+        ):
+            localized[case["risk"]] = risk
+            localized[case["fixture"]] = fixture
+        labels = self.root / "finished.json"
+        labels.write_text(json.dumps(localized), encoding="utf-8")
+        final = self.invoke(*args, "--zh-text", labels, code=1)
+        self.assertFalse((final / "zh-text.pending.json").exists())
+        self.assertEqual(
+            (first / "review.json").read_bytes(), (final / "review.json").read_bytes()
+        )
+        cn = (final / "review.zh-CN.md").read_text(encoding="utf-8")
+        self.assertIn("实测与竞争解释一致", cn)
+        self.assertIn("mismatch", cn)
+        self.assertNotIn("译文待核对", cn)
+
+    def test_default_and_bilingual_methods_have_one_source(self):
+        repo = self.root / "source"
+        for name in ("catalog.json", "tools/pick.py", "src/gazekit/__init__.py"):
+            path = repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((SKILL.parents[1] / name).read_bytes())
+        notes = self.root / "notes.json"
+        notes.write_text(
+            json.dumps({"metric": {"status": "provisional", "text": "Valid share"}}),
+            encoding="utf-8",
+        )
+        labels = self.root / "labels.json"
+        labels.write_text(json.dumps({"Valid share": "有效点占比"}), encoding="utf-8")
+        args = [
+            "methods",
+            "--kind",
+            "plan",
+            "--repo",
+            repo,
+            "--notes",
+            notes,
+            "--components",
+            "time-alignment",
+        ]
+        default = self.invoke(*args)
+        zh = self.invoke(*args, "--lang", "zh", "--zh-text", labels)
+        both = self.invoke(*args, "--lang", "both", "--zh-text", labels)
+        for folder in [zh, both]:
+            self.assertEqual(
+                (folder / "methods.json").read_bytes(),
+                (default / "methods.json").read_bytes(),
+            )
+        primary = (default / "methods.md").read_text(encoding="utf-8")
+        self.assertIn("Design only", primary)
+        self.assertNotIn("试跑假设", primary)
+        self.assertIn("Valid share", primary)
+        self.assertNotRegex(primary, r"[\u4e00-\u9fff]")
+        self.assertIn(primary, (both / "methods.md").read_text(encoding="utf-8"))
+        translated = (zh / "methods.md").read_text(encoding="utf-8")
+        self.assertIn("试跑假设", translated)
+        self.assertIn("有效点占比", translated)
+        self.assertIn(
+            translated, (both / "methods.zh-CN.md").read_text(encoding="utf-8")
+        )
+        self.assertIn("time-alignment", translated)
+        self.invoke(*args, code=2, dest=both)
+
     def test_unanswered_is_not_confirmation(self):
         self.plan["scope"] = "study"
         item = self.plan["decisions"][0]

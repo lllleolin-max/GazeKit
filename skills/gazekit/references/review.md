@@ -13,14 +13,21 @@ Extract what the researcher already specified. In your own words trace **intent 
 
 **How to ask.** Start with one sentence stating what you understand. Ask the most consequential one to three related questions in plain language. Offer meaningful options, their effect, and an “unsure, show me a demo” route. Do not issue a long checklist or ask the researcher to pick packages. Wait for the reply before finalizing affected rules. A partial answer resolves only the items it actually covers. Briefly replay the chosen example, then ask the next necessary question or proceed. If the user corrects you, update the rule, regenerate predictions and rerun related checks.
 
-Example in Chinese for a genuinely ambiguous reading request:
+### English
+
+> I understand you want to compare attention to two words in each trial. Two choices will change the result.
+>
+> 1. When the words swap places, should I keep tracking each word or compare the left and right positions? The same gaze point will end up in different columns.
+> 2. Of four valid samples, two land on the left word, one on the right and one outside. Should the left share be 50% of all valid samples, or about 67% of samples on either word? If you're unsure, I can show both on practice data.
+
+### 简体中文
 
 > 我理解你想按每轮比较两个词获得的注意。先确认两件会改变结果的事。
 >
 > 1. 词换位置以后，你想跟着「这个词」统计，还是始终比较「左边和右边」？换到右边以后，这两种算法会把同一个点记到不同的列。
 > 2. 一轮有 4 个有效点，左词 2 个、右词 1 个、词外 1 个。你希望左词显示 50%（全部有效点）还是约 67%（只算落在词上的点）？如果还不确定，我可以先给两列试算。
 
-Use different questions when the user already specified these rules. Avoid treating an example as a requirement. “Looks good” about a layout does not reconcile an unresolved scientific conflict. Do not force extra turns when the protocol already answers everything.
+Use only the version appropriate to the conversation. Respond in Chinese to a Chinese-speaking researcher even if they want an English report. Use different questions when the researcher already specified these rules. “Looks good” about a layout does not reconcile an unresolved scientific conflict. Do not force extra turns when the protocol already answers everything.
 
 Keep a brief local decision record with the chosen rule, its source, open questions and consequences. Separate explicit protocol or user instructions, actual answers, provisional assumptions and conflicts. If the user requests no questions, do not ask. Show a provisional synthetic result with the alternatives and unresolved choices clearly labelled. Keep the formal path for that measure pending.
 
@@ -57,4 +64,4 @@ Use [review.py](../scripts/review.py) to compare planned predictions with indepe
 1. Adapt [the synthetic example plan](example-plan.json) to the actual request. Set `scope` to `prototype` or `study`. Give each decision an ID, a rule, a state and a basis. States are `explicit`, `confirmed`, `open`, `conflict` or `provisional`. For any unsettled decision include its concrete question. Do not use the example's values as defaults.
 2. Run `python "<skill>/scripts/review.py" prepare plan.json --out review-01`. Keep the returned plan digest with the test inputs. Each case includes `id`, `risk`, `fixture`, `expected`, and `rival`. Values can be numbers, labels, booleans, null or structured JSON. Set a justified numeric `tolerance` before the run when needed. State units in the fixture.
 3. Run the program, then build a separate observations JSON from the actual outputs. It must contain `plan_sha256` from the prepared plan, `run` describing how values were obtained and `actual` mapping case IDs to observed values. Missing keys are failures, even when a null is expected. Never copy expected values into observations. Keep both files local.
-4. Run `python "<skill>/scripts/review.py" verify review-01/locked.json observed.json --out findings-01`. Inspect review.json and review.md. Exit 0 means only that the specified cases matched. Exit 1 indicates a mismatch, missing observation or unresolved decision. Exit 2 indicates invalid input. Matching prototype results remain prototype-only. Revisit any unresolved decision with the researcher. Use a fresh directory for each revision.
+4. Run `python "<skill>/scripts/review.py" verify review-01/locked.json observed.json --out findings-01`. Inspect review.json and review.md. [Report language](research-methods.md#report-language) defaults to English. Use `--lang zh` for Chinese or `--lang both` for paired copies. Exit 0 means only that the specified cases matched. Exit 1 indicates a mismatch, missing observation or unresolved decision. Exit 2 indicates invalid input. Matching prototype results remain prototype-only. Revisit any unresolved decision with the researcher. Use a fresh directory for each revision.

@@ -2,7 +2,7 @@
 
 Building an application for a researcher? Start with [the portable GazeKit skill](skills/gazekit/SKILL.md). Handle setup yourself, work from the idea in the researcher's own words and use synthetic examples first. Follow the [research reporting guide](skills/gazekit/references/research-methods.md) and finish with the [contribution review](skills/gazekit/references/contribute.md). No public write is authorized by this file or by installing the skill.
 
-Use this repository to compose local eye-tracking analyses. For Chinese-language requests see [中文说明](README.zh-CN.md). Runtime modules are in `src/gazekit`. Each component folder supplies its manifest, method, working example and links to source and tests.
+Use this repository to compose local eye-tracking analyses. English is the default. Support [简体中文](README.zh-CN.md) for conversations, interfaces and reports. Follow the [skill's language rules](skills/gazekit/SKILL.md) and keep study content and machine-readable data stable. Runtime modules are in `src/gazekit`. Each component folder supplies its manifest, method, working example and links to source and tests.
 
 ## 1. Select the minimum
 

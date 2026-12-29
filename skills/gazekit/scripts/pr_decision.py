@@ -10,7 +10,7 @@ from pathlib import Path
 
 from discover import git
 from pr_check import ALLOWED_ORIGINS, check, inspect_text
-from review import read, require, text
+from review import add_language, read, require, text, write_reports
 
 NEW = {"component", "adapter", "recipe", "skill"}
 GATES = (
@@ -283,6 +283,127 @@ def decide(data, repo=None, title=None, body=None):
     return result
 
 
+DECISIONS = {
+    "no_pr": ("No PR", "不提 PR"),
+    "local_candidate": ("Local candidate", "只留本地候选"),
+    "draft_pr": ("Draft pull request", "提交草稿 PR"),
+}
+REASONS = {
+    "no_change": ("There is no new shared behavior.", "没有新的通用改动。"),
+    "project_only": (
+        "The change is specific to this project.",
+        "这项改动只适合当前项目。",
+    ),
+    "restricted": ("Sharing is restricted.", "本次工作限制共享。"),
+    "covered": ("The toolkit already covers this need.", "现有工具已满足这个需求。"),
+    "other_pr": (
+        "Another pull request already covers this change.",
+        "已有其他人提交相同改动。",
+    ),
+    "already_in_draft": (
+        "The existing draft already contains this change.",
+        "已有草稿包含相同改动。",
+    ),
+    "scope": (
+        "Confirm whether this work can be generalized.",
+        "需要确认改动能否通用。",
+    ),
+    "concrete_need": ("Describe the unmet need.", "需要说明现有工具缺少什么。"),
+    "two_distinct_uses": (
+        "Show the change in two different tasks.",
+        "需要在两种不同任务中演示。",
+    ),
+    "reproducible_gap": (
+        "Reproduce the problem before proposing a fix.",
+        "先复现原有问题。",
+    ),
+    "upstream_search": (
+        "Check the current toolkit and open requests.",
+        "需要核对当前组件和在审改动。",
+    ),
+    "existing_draft_identity": (
+        "Verify the existing draft and its author.",
+        "需要核实原草稿和作者。",
+    ),
+    "unexpected_existing_pr": (
+        "Resolve inconsistent pull request details.",
+        "已有改动的信息不一致。",
+    ),
+    "rights": ("Verify ownership and licenses.", "需核对权属和许可。"),
+    "privacy": ("Complete the privacy review.", "需完成隐私审查。"),
+    "authorization": (
+        "Confirm authorization to share this change.",
+        "需核实本次公开授权。",
+    ),
+    "compatibility": (
+        "Check compatibility with existing behavior.",
+        "需验证与现有用法的兼容性。",
+    ),
+    "tests": ("Complete the required tests.", "需完成规定的测试。"),
+    "adversarial_review": ("Complete both review passes.", "需完成两轮对抗性审查。"),
+    "reviewed_tree": ("Identify the exact files reviewed.", "需确认已审查的文件版本。"),
+    "demonstrated_reuse": ("The change has two distinct uses.", "已演示两种不同用途。"),
+    "reproduced_problem": ("The original problem was reproduced.", "原有问题已复现。"),
+    "gap": ("The comparison found an unmet need.", "经核对，现有工具仍有缺口。"),
+    "own_draft": ("An existing draft matches this change.", "已找到自己的对应草稿。"),
+    "checks_recorded": (
+        "The required checks have recorded evidence.",
+        "已记录各项检查的依据。",
+    ),
+    "missing_checkout": (
+        "Review the change in an isolated repository.",
+        "需在独立仓库审查改动。",
+    ),
+    "unexpected_checkout": ("Check the repository location.", "仓库目录不符合要求。"),
+    "unexpected_destination": (
+        "Verify the proposed destination and branch.",
+        "目标仓库或分支需要核实。",
+    ),
+    "base_changed": ("The base version has changed.", "所依据的版本已经变化。"),
+    "unreviewed_or_empty_change": (
+        "The change is empty or differs from the reviewed files.",
+        "没有新内容，或内容与审查时不一致。",
+    ),
+    "unreviewed_files": ("Some files have not been reviewed.", "存在未经审查的文件。"),
+    "remote_branch_exists": (
+        "The proposed branch already exists.",
+        "远程已有同名分支。",
+    ),
+    "draft_changed": (
+        "The draft has changed. Check it again.",
+        "草稿已变化，需重新核对。",
+    ),
+    "file_review_required": (
+        "Check the files, title and description.",
+        "需检查文件、标题和说明。",
+    ),
+    "file_review_failed": (
+        "The file or publication text check failed.",
+        "文件或公开文案未通过审查。",
+    ),
+}
+
+
+def render_decision(data, lang="en"):
+    zh = lang == "zh"
+    heading = DECISIONS[data["decision"]][zh]
+    if data["action"] == "update":
+        heading = ("Update the existing draft", "更新已有草稿")[zh]
+    lines = ["# " + heading, ""]
+    lines.extend("- " + REASONS[reason][zh] for reason in data["reasons"])
+    lines.extend(
+        [
+            "",
+            (
+                "This is a local recommendation. No data was sent.",
+                "这是本地判断。本次检查没有发送任何数据。",
+            )[zh],
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("assessment", type=Path)
@@ -295,11 +416,25 @@ def main():
         type=Path,
         help="Verify the isolated checkout before proposing a draft",
     )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        help="New private folder for the readable decision and stable JSON",
+    )
+    add_language(parser)
     args = parser.parse_args()
     try:
         if args.repo and args.assessment.resolve().is_relative_to(args.repo.resolve()):
             raise ValueError("Keep assessments outside the checkout")
+        if (
+            args.out
+            and args.repo
+            and args.out.resolve().is_relative_to(args.repo.resolve())
+        ):
+            raise ValueError("Keep reports outside the checkout")
         result = decide(read(args.assessment), args.repo, args.title, args.body)
+        if args.out:
+            write_reports(args.out, "decision", result, args.lang, render_decision)
     except (ValueError, TypeError, OSError, OverflowError, subprocess.SubprocessError):
         parser.error(
             "Invalid assessment. Check the contribution guide. Keep this work local."

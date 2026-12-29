@@ -75,7 +75,9 @@ class TestContributionDecision(unittest.TestCase):
         self.path.write_text(f"# Synthetic scenario {number}\n", encoding="utf-8")
         self.git("add", "--", "tests/test_intervals.py")
 
-    def evaluate(self, data, expected="local_candidate", *, repo=True, code=None):
+    def evaluate(
+        self, data, expected="local_candidate", *, repo=True, code=None, extra=()
+    ):
         path = self.root / "assessment.json"
         path.write_text(json.dumps(data), encoding="utf-8")
         command = [sys.executable, "-B", "-S", SKILL / "scripts/pr_decision.py", path]
@@ -90,6 +92,7 @@ class TestContributionDecision(unittest.TestCase):
                     self.body,
                 ]
             )
+        command.extend(extra)
         result = subprocess.run(
             command,
             cwd=self.root,
@@ -106,6 +109,38 @@ class TestContributionDecision(unittest.TestCase):
             output = json.loads(result.stdout)
             self.assertEqual(output["decision"], expected, output)
             return output
+
+    def test_bilingual_decision_preserves_limits_without_private_evidence(self):
+        self.data["checks"]["authorization"] = {
+            "state": "unknown",
+            "evidence": "confidential-marker",
+        }
+        root = self.root / "local"
+        expected = self.evaluate(self.data, extra=["--out", root])
+        both = self.root / "paired"
+        actual = self.evaluate(self.data, extra=["--out", both, "--lang", "both"])
+        self.assertEqual(actual, expected)
+        self.assertIn("authorization", actual["reasons"])
+        self.assertEqual(
+            (root / "decision.json").read_bytes(), (both / "decision.json").read_bytes()
+        )
+        self.assertIn(
+            "Local candidate", (root / "decision.md").read_text(encoding="utf-8")
+        )
+        self.assertIn(
+            "核实本次公开授权", (both / "decision.zh-CN.md").read_text(encoding="utf-8")
+        )
+        for path in both.iterdir():
+            self.assertNotIn("confidential-marker", path.read_text(encoding="utf-8"))
+        self.evaluate(self.data, extra=["--out", self.repo / "private"], code=2)
+        self.assertFalse((self.repo / "private").exists())
+        local = self.root / "restricted"
+        self.evaluate(
+            {**self.data, "scope": "restricted"},
+            "no_pr",
+            extra=["--out", local, "--lang", "zh"],
+        )
+        self.assertIn("不提 PR", (local / "decision.md").read_text(encoding="utf-8"))
 
     def test_new_component_and_bug_evidence(self):
         before = self.git("status", "--porcelain")

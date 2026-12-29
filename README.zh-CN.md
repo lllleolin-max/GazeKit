@@ -1,6 +1,6 @@
 # GazeKit · 用两步做一个眼动研究工具
 
-[English](README.md)　·　[给 Agent 的说明](AGENTS.md)　·　[现成的分析程序](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)
+[English](README.md) · **简体中文**　·　[给 Agent 的说明](AGENTS.md)　·　[现成的分析程序](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)
 
 **把 Skill 装给你的 Agent，再把研究想法讲给它。** 比如，你想知道「阅读时，人们更常看哪一个词？」Agent 可以先做一个用模拟数据就能打开试用的程序，确认分析方法后再适配你的设备。
 
@@ -8,13 +8,14 @@
 
 ## 第一步　装一次，以后的项目都能用
 
-打开支持安装 Skill 的助手，例如 Codex。复制下面整段，像平时聊天一样发给它。**已安装带对抗性审查和 PR 判断的版本，可以直接看第二步。** 旧版也可以用这段话升级。
+打开支持安装 Skill 的助手，例如 Codex。复制下面整段，像平时聊天一样发给它。**已安装带双语报告、对抗性审查和 PR 判断的版本，可以直接看第二步。** 旧版也可以用这段话升级。
 
 ```text
 请把 GazeKit 安装成跨项目可用的个人 Skill，并开启眼动项目的自动匹配。
-来源是 https://github.com/lllleolin-max/GazeKit/tree/main/skills/gazekit
+请从 https://github.com/lllleolin-max/GazeKit 主分支的 skills/gazekit 安装。
+如果主分支还不支持双语报告，请核实并使用同一仓库中草稿 PR #1 的最新提交。
 请检查安装结果，确认能读到组件目录。已有同名 Skill 时先比较版本，保留我的修改。
-请确认装好的版本包含反例审查和是否提交 PR 的判断。缺少时请说明。
+请用模拟数据核对英文和中文报告、反例审查和是否提交 PR 的判断。
 不需要连接我的研究数据，也不需要替我公开任何内容。
 ```
 
@@ -23,7 +24,7 @@
 <details>
 <summary>助手只能导入 ZIP，或提示找不到 Skill？</summary>
 
-- 如果助手支持从压缩包安装，下载 [Skill 1.0 压缩包](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip)。这是早期版。要使用本页的两轮审查和 PR 判断，请优先安装上面的源码文件夹，或让助手把当前版本的 `skills/gazekit` 单独打包。解压后选包含 `SKILL.md` 的 `gazekit` 文件夹。
+- 如果助手支持从压缩包安装，下载 [Skill 1.0 压缩包](https://github.com/lllleolin-max/GazeKit/releases/download/skill-v1.0.0/gazekit-skill.zip)。这是早期版。要使用本页的双语报告、两轮审查和 PR 判断，请优先安装上面的源码文件夹，或让助手把当前版本的 `skills/gazekit` 单独打包。解压后选包含 `SKILL.md` 的 `gazekit` 文件夹。
 - 能通过 GitHub 地址安装的助手可直接打开 [Skill 文件夹](skills/gazekit/)。不要把整个软件仓库当作 Skill 导入。
 - 如果助手无法写文件或运行程序，需要换到有这些能力的编程助手。若只是不支持永久安装，可以请它在本次任务中读取 [SKILL.md](skills/gazekit/SKILL.md) 和配套文件。
 - 如果暂时无法访问 GitHub，可把已有的 GazeKit 完整代码副本交给 Agent，要求它全程离线。它会说明用的是哪个版本。
@@ -42,6 +43,18 @@
 ```
 
 不知道设备型号、阈值或者数据格式也能开始。可以简单说「我还没有数据，先做一个例子」。如果你已经有实验方案，告诉它哪些规则必须保持不变。
+
+### 怎么切换中英文？
+
+用中文描述想法，助手会用中文追问和解释。新程序界面和新报告默认英文。切换界面时选择 **English / 简体中文**。也可以把语言要求和研究想法一起告诉助手。
+
+| 你可以直接说 | 你会收到 |
+|---|---|
+| 用中文问我，报告保留英文。 | 中文沟通，英文报告 |
+| 界面和报告都用中文。 | 简体中文界面和报告 |
+| 给我中英文两版，方便和合作者核对。 | 可以互相切换的两份报告，共用同一组计算结果 |
+
+切换语言不会改变试次编号、单位、原始数据和分析规则。参与者看见的实验材料仍按研究方案呈现。
 
 ### 然后，助手会怎么帮你把关？
 
@@ -107,5 +120,9 @@
 示例包含 15 个视线采样点、12 个有效点、6 次注视。全脸时长应为 180 毫秒，三档眼框分别为 60、120、120 毫秒。同一次注视可以被不同眼框计入，全脸时长只算一次。
 
 </details>
+
+## 项目来源与许可
+
+核心组件提炼自 Step C+ AOI Studio 4.0.0 的独立兴趣区分析流程，包含源自 [Pupil Labs](https://github.com/pupil-labs/gaze-on-facial-landmarks) 的工作。使用 [MIT 许可](LICENSE)，复制代码时请保留[来源与版权说明](NOTICE)。
 
 [组件与组装方法](AGENTS.md) · [统计口径](docs/METHODS.md) · [验证记录](docs/VALIDATION.md) · [参与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)

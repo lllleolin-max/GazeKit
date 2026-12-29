@@ -2,6 +2,8 @@
 
 Finish each development task with this decision. Give the researcher one plain-language sentence about the outcome and the decisive evidence. Keep all decision files outside Git. An upstream issue must never delay the working local application. The only target for this workflow is [lllleolin-max/GazeKit](https://github.com/lllleolin-max/GazeKit).
 
+Use English by default. For Chinese handoffs use 不提 PR, 只留本地候选, 提交草稿 PR or 更新已有草稿. Optional `--out "<new private folder>"` writes decision.md and decision.json without private evidence. Add `--lang zh` or `--lang both` for Chinese or linked copies. The reason codes, exit status and publication limits are identical. Public PR text defaults to English, with a Chinese summary when helpful.
+
 ## 1. Look first for a reason to skip the PR
 
 Assess independent changes separately. Test the strongest argument against contributing. Can an existing component, setting, adapter or recipe already solve this? Would removing a lab-specific assumption leave any code? Would adding this API make future maintenance harder than extending an existing one? Compare current main, the catalog, source and open PRs using only public, generic terms. Record the base commit and what you actually found. Lack of access leaves the comparison unresolved. Respect local-only requests without any remote queries.

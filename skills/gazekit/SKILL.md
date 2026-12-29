@@ -1,12 +1,19 @@
 ---
 name: gazekit
-description: "Develop or revise eye-tracking studies, analysis apps and experimental tools. Clarify the researcher's actual question, challenge the design with counterexamples, reuse GazeKit, test the implementation and propose authorized contributions. 眼动研究软件开发、需求澄清、对抗性审查、AOI、注视和扫视分析。普通论文讨论与非眼动 AOI 不触发。"
+description: "Build and test eye-tracking tools for experiments and analysis. Clarify research choices, check counterexamples, reuse GazeKit and assess contributions. English by default, Simplified Chinese supported. 眼动实验与分析软件、兴趣区 AOI、注视和扫视分析。单纯讨论论文与非眼动 AOI 不触发。"
 license: MIT
 ---
 
 # GazeKit
 
-Researchers should only need to install the skill and describe their idea. Handle setup, component discovery, testing and packaging for them. Reply in their language. Use plain words and concrete examples. A question about a method alone needs an answer, not an unsolicited project or PR.
+Researchers should only need to install the skill and describe their idea. Handle setup, component discovery, testing and packaging for them. Use plain words and concrete examples. Answer a method-only question directly.
+
+## Language · English / 简体中文
+
+- Default to English. Follow explicit language requests first. If the researcher chats in Chinese, ask follow-up questions and explain results in Simplified Chinese. Keep a requested report or interface language independent of the conversation. A Chinese request for an English report gets Chinese questions and an English report. Do not ask for a language choice just to get started.
+- New researcher-facing apps open in English with a visible **English / 简体中文** switch. Respect explicit preferences and existing project settings. Localize controls, instructions, warnings, empty states and help. Preserve the active trial, settings and data when switching. Never translate experiment stimuli, approved participant instructions, identifiers, raw values, export keys, units or measurement rules without explicit study approval.
+- New reports default to English. Use `--lang zh` for Chinese or `--lang both` for linked English and Chinese copies. Use [review.py](scripts/review.py) for `methods` and `verify`, and [pr_decision.py](scripts/pr_decision.py) with `--out` for a readable decision. Follow [report languages](references/research-methods.md#report-language) to complete any `zh-text.pending.json` yourself. Check that both views give identical numeric results, missing values and verdicts.
+- 研究者用中文表达时，用简体中文追问和解释。可直接说「报告用中文」「界面用英文」或「请给我中英两版」。不要求研究者填写表格或配置语言参数。
 
 ## 1. Clarify before deciding
 
