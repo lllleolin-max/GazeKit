@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -48,6 +49,146 @@ def evidence(value):
     }
 
 
+PUBLIC_KINDS = NEW | {"fix", "clarification"}
+TEMPLATE_FILE = ".github/pull_request_template.md"
+# English and Simplified Chinese use the same field order. The worksheet with
+# private evidence is never a source for public text.
+SECTIONS = (
+    (
+        ("Purpose and scope", "目的与范围"),
+        (
+            "Describe one gap, the relevant component and the duplicate search.",
+            "说明一个缺口、相关组件，以及如何核对已有功能和在审改动。",
+        ),
+    ),
+    (
+        ("Reuse or reproduction", "复用或复现"),
+        (
+            "Give two distinct uses as separate bullets. For a fix or clarification, give one minimal reproduction.",
+            "用两条列表项说明不同的用途。修复或澄清只需一条最小复现。",
+        ),
+    ),
+    (
+        ("Method and compatibility", "方法与兼容性"),
+        (
+            "Explain old and new behavior, units, missing values, defaults and migration. Credit method sources.",
+            "说明改动前后行为、单位、缺失值、默认设置、迁移影响和方法来源。",
+        ),
+    ),
+    (
+        ("Counterexample", "反例审查"),
+        (
+            "Describe the synthetic case and risk. Use the same units and format on all three lines. Read the observation from the actual output.",
+            "说明模拟输入和风险。三行使用相同单位和格式。实测值须从实际输出读取。",
+        ),
+    ),
+    (
+        ("Verification and limits", "验证与局限"),
+        (
+            "Give commands, settings, platform, actual results and untested cases. Distinguish software tests from scientific validation.",
+            "列出命令、设置、平台、实际结果和未测范围。区分程序测试与科学有效性。",
+        ),
+    ),
+    (
+        ("Rights and privacy", "权属与隐私"),
+        (
+            "Explain provenance, license, authority to share and what was excluded. Omit names, recordings and private approvals.",
+            "说明来源、许可、公开授权范围和已排除的材料。不要填写姓名、记录或私有授权文件。",
+        ),
+    ),
+)
+OUTCOMES = (("Expected", "预期"), ("Rival", "错误预测"), ("Observed", "实测"))
+INTRO = (
+    "Draft only. Title format [kind] Short action. Replace all comments with public evidence. Use synthetic examples only.",
+    "只提交草稿。标题用 [类型] 加简短动作。用可公开的证据替换全部注释，只用模拟示例。",
+)
+
+
+def public_template(lang="en"):
+    zh = lang == "zh"
+
+    def hint(pair):
+        return "<!-- " + (" / ".join(pair) if lang == "both" else pair[zh]) + " -->"
+
+    lines = [hint(INTRO), "<!-- " + " | ".join(sorted(PUBLIC_KINDS)) + " -->"]
+    for index, (heading, instructions) in enumerate(SECTIONS):
+        lines.extend(["", "## " + heading[zh], "", hint(instructions)])
+        if index == 1:
+            lines.extend(["- ", "- "])
+        if index == 3:
+            lines.extend("- **" + pair[zh] + "** " for pair in OUTCOMES)
+    return "\n".join(line.rstrip() for line in lines) + "\n"
+
+
+def public_content(value):
+    plain = value.strip(" \r\n\t-*#_~`")
+    return (
+        evidence(plain)
+        and any(ch.isalnum() for ch in plain)
+        and not re.fullmatch(
+            r"(?i)(?:tbd|todo|fixme|pending|placeholder|lgtm|ok|pass(?:ed)?|not applicable|待填|待补充|通过|无)[.。!！…]*",
+            plain,
+        )
+    )
+
+
+def public_digest(kind, title, description):
+    """Check the public form and bind exact wording, including its language."""
+    require(kind in PUBLIC_KINDS, "Invalid category")
+    inspect_text("Title", title)
+    inspect_text("Body", description)
+    prefix = f"[{kind}] "
+    require(
+        title.startswith(prefix)
+        and len(title.splitlines()) == 1
+        and title == title.strip()
+        and public_content(title[len(prefix) :]),
+        "Invalid public title",
+    )
+    require(
+        "<!--" not in title + description and "-->" not in title + description,
+        "Remove template comments",
+    )
+    chunks = re.split(r"(?m)^## (.+?)[ \t]*$", description)
+    require(not chunks[0].strip(), "Unexpected opening text")
+    headings, fields = chunks[1::2], chunks[2::2]
+    require(headings, "Missing public sections")
+    zh = headings[0] == SECTIONS[0][0][1]
+    expected = [heading[zh] for heading, _ in SECTIONS]
+    require(
+        headings == expected or headings == expected + [("简体中文", "English")[zh]],
+        "Use each heading once in template order",
+    )
+    require(all(public_content(field) for field in fields), "Missing public evidence")
+    require(
+        not any(line.strip() == "-" for line in fields[1].splitlines()), "Empty example"
+    )
+    cases = [
+        line[2:].strip() for line in fields[1].splitlines() if line.startswith("- ")
+    ]
+    distinct = {" ".join(case.casefold().split()) for case in cases}
+    require(
+        len(distinct) >= (2 if kind in NEW else 1)
+        and all(public_content(case) for case in cases),
+        "Missing distinct uses or reproduction",
+    )
+    fixture, *outcomes = re.split(r"(?m)^- \*\*(.+?)\*\*[ \t]*", fields[3])
+    require(
+        public_content(fixture)
+        and outcomes[::2] == [label[zh] for label in OUTCOMES]
+        and all(public_content(value) for value in outcomes[1::2]),
+        "Incomplete counterexample",
+    )
+    predicted, rival, actual = (value.strip() for value in outcomes[1::2])
+    require(
+        all(len(value.splitlines()) == 1 for value in (predicted, rival, actual))
+        and predicted == actual
+        and " ".join(predicted.split()) != " ".join(rival.split()),
+        "Mismatched or inconclusive counterexample",
+    )
+    return hashlib.sha256((title + "\0" + description).encode("utf-8")).hexdigest()
+
+
 def revision(value):
     return (
         text(value)
@@ -70,6 +211,7 @@ def assess(data):
             "upstream",
             "checks",
             "tree",
+            "public_sha256",
         },
         "Unexpected assessment field",
     )
@@ -157,6 +299,9 @@ def assess(data):
             pending.append(key)
     if not revision(data.get("tree")):
         pending.append("reviewed_tree")
+    fingerprint = data.get("public_sha256")
+    if not text(fingerprint) or not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+        pending.append("public_review")
     if pending:
         return {
             "decision": "local_candidate",
@@ -187,17 +332,26 @@ def inspect_skill(repo, title, body):
     changes = git("diff", "--cached", "--no-renames", "--name-status", "-z", cwd=repo)
     tokens = changes.rstrip("\x00").split("\x00")
     for status, path in zip(tokens[::2], tokens[1::2], strict=True):
-        require(status in ("A", "M") and SKILL_PATH.fullmatch(path), "Unexpected file")
+        # The one repository form is generated and verified byte for byte.
+        # Ordinary contributions still cannot touch anything under .github.
+        require(
+            status in ("A", "M")
+            and (SKILL_PATH.fullmatch(path) or path == TEMPLATE_FILE),
+            "Unexpected file",
+        )
         require(
             git("ls-files", "--stage", "--", path, cwd=repo).startswith("100644 "),
             "Unexpected mode",
         )
-        inspect_text(
-            path,
-            subprocess.check_output(["git", "show", ":" + path], cwd=repo).decode(
-                "utf-8"
-            ),
+        content = subprocess.check_output(["git", "show", ":" + path], cwd=repo).decode(
+            "utf-8"
         )
+        if path == TEMPLATE_FILE:
+            require(
+                content == public_template("both"),
+                "Template differs from reviewed form",
+            )
+        inspect_text(path, content)
     git("diff", "--cached", "--check", cwd=repo)
 
 
@@ -274,6 +428,15 @@ def decide(data, repo=None, title=None, body=None):
                         reasons.append("unreviewed_or_empty_change")
                 except (OSError, ValueError, subprocess.SubprocessError):
                     reasons.append("file_review_failed")
+                if not reasons:
+                    try:
+                        digest = public_digest(
+                            data["kind"], title, body.read_text(encoding="utf-8")
+                        )
+                        if digest != data["public_sha256"]:
+                            reasons.append("public_changed")
+                    except (OSError, ValueError):
+                        reasons.append("public_format")
     if reasons:
         return {
             "decision": "local_candidate",
@@ -341,6 +504,18 @@ REASONS = {
     ),
     "tests": ("Complete the required tests.", "需完成规定的测试。"),
     "adversarial_review": ("Complete both review passes.", "需完成两轮对抗性审查。"),
+    "public_review": (
+        "Record the reviewed title and body fingerprint.",
+        "请记录已审查的标题和正文指纹。",
+    ),
+    "public_format": (
+        "Check the category, public evidence and counterexample against the template.",
+        "请按模板核对标题类别、公开证据和反例。",
+    ),
+    "public_changed": (
+        "The reviewed title or body changed. Review it again.",
+        "已审查的标题或正文有变化，请重新核对。",
+    ),
     "reviewed_tree": ("Identify the exact files reviewed.", "需确认已审查的文件版本。"),
     "demonstrated_reuse": ("The change has two distinct uses.", "已演示两种不同用途。"),
     "reproduced_problem": ("The original problem was reproduced.", "原有问题已复现。"),
@@ -406,7 +581,16 @@ def render_decision(data, lang="en"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("assessment", type=Path)
+    parser.add_argument("assessment", type=Path, nargs="?")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--template", action="store_true", help="Print a blank public PR template"
+    )
+    mode.add_argument(
+        "--check-text",
+        choices=sorted(PUBLIC_KINDS),
+        help="Check only public text and print its fingerprint",
+    )
     parser.add_argument("--title", help="Proposed public title")
     parser.add_argument(
         "--body", type=Path, help="Proposed public text outside the checkout"
@@ -423,6 +607,28 @@ def main():
     )
     add_language(parser)
     args = parser.parse_args()
+    if args.template or args.check_text:
+        if args.assessment or args.repo or args.out:
+            parser.error("Template and text modes cannot decide on a contribution")
+        if args.template:
+            if args.title or args.body:
+                parser.error("A blank template takes no public text")
+            print(public_template(args.lang), end="")
+            return 0
+        if not args.title or not args.body:
+            parser.error("Provide --title and --body")
+        try:
+            digest = public_digest(
+                args.check_text, args.title, args.body.read_text(encoding="utf-8")
+            )
+        except (ValueError, OSError):
+            parser.error(
+                "Public text failed. Check the template, category and privacy. Keep local."
+            )
+        print(json.dumps({"public_sha256": digest}))
+        return 0
+    if not args.assessment:
+        parser.error("Provide an assessment, --template or --check-text")
     try:
         if args.repo and args.assessment.resolve().is_relative_to(args.repo.resolve()):
             raise ValueError("Keep assessments outside the checkout")

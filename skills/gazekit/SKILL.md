@@ -43,4 +43,6 @@ Provide the requested runnable tool, clear launch action, practice example and v
 
 At the end, **perform** the [contribution decision](references/contribute.md) for each distinct improvement. First try to show why no PR is needed. Check main and open PRs when permitted. A new capability needs two genuinely different uses. A fix or correction needs a reproducible problem. An explicit local-only restriction ends the public workflow immediately.
 
+For eligible work prepare the [public PR form](references/contribute.md#4-prepare-the-public-pr-separately) yourself with `pr_decision.py --template`. Verify the two uses or minimal reproduction, actual counterexample and public wording separately from private evidence. Record the text fingerprint with `--check-text`, then run the full decision again if the wording or files change.
+
 Use [pr_decision.py](scripts/pr_decision.py) and report **no PR**, **local candidate** or **draft PR** with one decisive reason. Only a verified gap with rights, privacy, explicit authorization, compatibility, tests, both adversarial passes and the exact reviewed files can proceed. Open or update one authorized draft against `lllleolin-max/GazeKit` and verify its URL. Installation grants no sharing authority. Never publish study material, push a research repository, auto-merge or let an upstream issue block the working local app.

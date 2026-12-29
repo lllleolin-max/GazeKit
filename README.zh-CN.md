@@ -1,6 +1,6 @@
 # GazeKit · 用两步做一个眼动研究工具
 
-[English](README.md) · **简体中文**　·　[给 Agent 的说明](AGENTS.md)　·　[现成的分析程序](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)
+[English](README.md) · **简体中文**　·　[一键复制两段话](https://lllleolin-max.github.io/GazeKit/zh/)　·　[给 Agent 的说明](AGENTS.md)　·　[现成的分析程序](https://github.com/lllleolin-max/GazeKit/releases/tag/v0.1.0)
 
 **把 Skill 装给你的 Agent，再把研究想法讲给它。** 比如，你想知道「阅读时，人们更常看哪一个词？」Agent 可以先做一个用模拟数据就能打开试用的程序，确认分析方法后再适配你的设备。
 
@@ -111,6 +111,8 @@
 | 提交草稿 PR | 新功能能在两种不同任务中演示，或能复现并修正已有错误。确认没有重复、可以公开、有明确授权、兼容原有用法，并通过测试和审查。 |
 
 第二种用途可以用模拟数据演示。修复错误只需把原来的问题复现出来并证明已修好。已有自己的对应草稿时，只在授权范围内更新原草稿。不会自动合并。贡献与否都不影响你使用程序。[查看完整判断规则](skills/gazekit/references/contribute.md)。
+
+Agent 会替你填写[PR 模板](.github/pull_request_template.md)。[中文审查规范](CONTRIBUTING.md#简体中文)说明如何核对证据、保护研究资料。也可以直接[在线复制中文模板](https://lllleolin-max.github.io/GazeKit/zh/pr/)。
 
 <details>
 <summary>只想试试现成程序，不打算开发？</summary>

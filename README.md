@@ -1,6 +1,6 @@
 # GazeKit
 
-**English** · [简体中文](README.zh-CN.md)　·　[Current skill](skills/gazekit/)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
+**English** · [简体中文](README.zh-CN.md)　·　[Copy the two messages](https://lllleolin-max.github.io/GazeKit/)　·　[Current skill](skills/gazekit/)　·　[For agents](AGENTS.md)　·　[For developers](docs/PYTHON.md)
 
 **Install the skill once. Then describe the eye-tracking tool you want.**
 
@@ -100,6 +100,8 @@ Installing the skill grants no publishing rights. The project, recordings and ac
 | Draft pull request | A distinct change works in two settings, or fixes a reproducible problem. Rights, privacy, authorization, compatibility, tests and both reviews are verified. |
 
 Synthetic examples can demonstrate a second use. A bug fix needs only a reproducible problem and a verified correction. The assistant updates a matching authorized draft instead of creating a duplicate. It never merges automatically. Your app works regardless of the contribution decision.
+
+The assistant fills out the [PR template](.github/pull_request_template.md) for you. The [review guide](CONTRIBUTING.md) shows how to check the evidence and keep study records private. [Copy the template online](https://lllleolin-max.github.io/GazeKit/pr/).
 
 ## Explore the toolkit
 

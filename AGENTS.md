@@ -72,7 +72,7 @@ python tools/validate_inputs.py examples/synthetic.json --config examples/custom
 
 ## 5. Contribute back
 
-Run the [two review passes](skills/gazekit/references/review.md) and [PR decision](skills/gazekit/references/contribute.md). Report no PR, a local candidate or a verified draft with the reason. For an independently reusable change, follow [CONTRIBUTING.md](CONTRIBUTING.md). Update the component manifest, method note, example and tests together. Regenerate the catalog and run isolated selection checks. Keep application-specific choices local. Preserve upstream licenses.
+Run the [two review passes](skills/gazekit/references/review.md) and [PR decision](skills/gazekit/references/contribute.md). Report no PR, a local candidate or a verified draft with the reason. For an independently reusable change, follow [CONTRIBUTING.md](CONTRIBUTING.md). Update the component manifest, method note, example and tests together. Regenerate the catalog and run isolated selection checks. Prepare the [public template](.github/pull_request_template.md) yourself. Use a category in square brackets and report the measured counterexample. Review the public title and body separately from private evidence, then verify their fingerprint with the staged tree. Keep application-specific choices local. Preserve upstream licenses.
 
 ## 中文交接要点
 
