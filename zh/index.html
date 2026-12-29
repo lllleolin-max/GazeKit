@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="把下面两段话发给能写程序的助手，例如 Codex。第一次装好 Skill，以后直接讲研究想法。没有设备或被试数据也可以开始。">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>GazeKit · 两步搭建眼动研究工具</title>
+  <link rel="canonical" href="https://lllleolin-max.github.io/GazeKit/zh/">
+  <link rel="alternate" hreflang="en" href="https://lllleolin-max.github.io/GazeKit/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lllleolin-max.github.io/GazeKit/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://lllleolin-max.github.io/GazeKit/">
+  <link rel="icon" type="image/svg+xml" href="../eye.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <script src="../guide.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../zh/"><svg viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M2 18Q21-7 40 18Q21 43 2 18Z" stroke="#096657" stroke-width="2.8"/><circle cx="21" cy="18" r="8" fill="#096657"/><circle cx="24" cy="15" r="2.65" fill="#f7f8f4"/></svg>GazeKit</a>
+  <div class="links">
+    <a href="../zh/pr/">PR 规范</a>
+    <a href="https://github.com/lllleolin-max/GazeKit">GitHub<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <nav aria-label="Language / 语言" class="locale">
+      <a lang="en" hreflang="en" href="../">English</a>
+      <a lang="zh-CN" hreflang="zh-CN" href="../zh/" aria-current="page">简体中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="tag">研究者指南</div>
+      <h1 id="title">两步搭建你的眼动研究工具</h1>
+      <p class="lead">把下面两段话发给能写程序的助手，例如 Codex。第一次装好 Skill，以后直接讲研究想法。没有设备或被试数据也可以开始。</p>
+    </div>
+    <figure>
+      <div class="figure-label"><span>哪些点落在「river」上？</span><span>5 个模拟点</span></div>
+      <svg class="plot" viewBox="0 0 420 105" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="131" y="18" width="136" height="70" rx="12" fill="#1e574a" stroke="#c7ee8b" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <g fill="#fafdf3" font-size="39" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" lang="en">
+    <text x="69" y="66">The</text><text x="199" y="66">river</text><text x="344" y="66">flows</text>
+  </g>
+  <g fill="none" stroke-width="1.4">
+    <path d="M57 24 L161 41 L225 70 L364 36" stroke="#a5cabc" stroke-dasharray="3 4" opacity=".55"/>
+    <g stroke="#b9e2d6"><circle cx="57" cy="24" r="10"/><circle cx="364" cy="36" r="10"/></g>
+    <g stroke="#dbf6a0"><circle cx="161" cy="41" r="12"/><circle cx="225" cy="70" r="12"/></g>
+  </g>
+  <g fill="#a9dccc"><circle cx="57" cy="24" r="4.5"/><circle cx="364" cy="36" r="4.5"/></g>
+  <g fill="#dbf6a0"><circle cx="161" cy="41" r="5.6"/><circle cx="225" cy="70" r="5.6"/></g>
+</svg>
+      <div class="numbers">
+        <output id="share" aria-live="polite">2 / 4 = 50%</output>
+        <button id="compare" hidden type="button" aria-controls="share caption"></button>
+      </div>
+      <figcaption id="caption" aria-live="polite">2 个点命中，2 个在词外，1 个丢失。本例按 4 个有效点计算命中比例。</figcaption>
+      <noscript>若把丢失点也算入分母，结果是 2 / 5 = 40%。</noscript>
+    </figure>
+  </section>
+  <div class="cards">
+    <article>
+      <div class="steps"><span class="count">01</span><h2>安装一次 GazeKit</h2></div>
+      <div class="prompt" tabindex="0" id="install">请把这个版本的 GazeKit 安装为跨项目可用的个人 Skill。
+<span class="url">https://github.com/lllleolin-max/GazeKit/tree/6159cfa0e9d0946c72b80743d68775178cee76a7/skills/gazekit</span>
+开启眼动项目自动匹配，保留我的修改。检查组件目录，用模拟数据测试双语报告。不要读取我的研究数据或公开任何内容。</div>
+      <div class="row">
+        <p class="hint"><a href="https://github.com/lllleolin-max/GazeKit/pull/1">Skill 预览版</a> · 装过这个版本可以跳过。</p>
+        <button type="button" hidden class="copy" data-copy="install" data-done="把这段话粘贴到编程助手的对话框。" aria-describedby="notice-install"><svg width="17" height="17" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3.5 13H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h8.5A1.5 1.5 0 0 1 13 3v.5"/></svg><span>复制安装说明</span></button>
+      </div>
+      <div role="status" class="status" id="notice-install"></div>
+    </article>
+    <article>
+      <div class="steps"><span class="count">02</span><h2>讲讲你的研究想法</h2></div>
+      <div class="prompt" tabindex="0" id="idea">我想知道阅读时有多少视线点落在目标词上。请用模拟数据做一个能打开试用的小程序。每轮输出一行结果，把丢失的视线点单独统计。
+
+先用中文和我确认会影响结果的选择。给我看一个测试能发现的错误，再核对导出的表格。报告请给中英文两版。</div>
+      <div class="row">
+        <p class="hint">把这个例子换成自己的问题。</p>
+        <button type="button" hidden class="copy" data-copy="idea" data-done="粘贴示例后，按自己的研究修改。" aria-describedby="notice-idea"><svg width="17" height="17" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3.5 13H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h8.5A1.5 1.5 0 0 1 13 3v.5"/></svg><span>复制需求示例</span></button>
+      </div>
+      <div role="status" class="status" id="notice-idea"></div>
+    </article>
+  </div>
+  <section class="guides">
+    <div>
+      <div class="tag">常见问题</div>
+      <h2>然后会发生什么？</h2>
+      <p>助手会查看 <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/docs/PYTHON.md#choose-a-component">11 个可复用组件</a>，补齐缺少的功能，做一个可试用的示例。</p>
+    </div>
+    <div>
+      <details>
+        <summary>怎么知道安装成功了？</summary>
+        <p>Skill 是给助手的操作说明和工具。选择能创建文件、运行程序的助手。看到它能读出组件目录、跑通模拟示例，就说明装好了。若没有自动触发，可以开新对话，在需求前加上 <code>$gazekit</code>。</p>
+      </details>
+      <details>
+        <summary>助手只能从文件夹安装怎么办？</summary>
+        <p>下载 <a href="https://github.com/lllleolin-max/GazeKit/archive/6159cfa0e9d0946c72b80743d68775178cee76a7.zip">本次预览的源码 ZIP</a>，解压后选择含 <code>SKILL.md</code> 的 <code>skills/gazekit</code> 文件夹。若只能导入 ZIP，只压缩该文件夹即可。本页使用的是 <a href="https://github.com/lllleolin-max/GazeKit/tree/6159cfa0e9d0946c72b80743d68775178cee76a7/skills/gazekit">预览版本 6159cfa</a>。早期的 Skill 1.0 下载包尚不支持双语报告。</p>
+      </details>
+      <details>
+        <summary>助手会向我确认哪些选择？</summary>
+        <p>词换位置之后，统计要跟着词走，还是按屏幕位置算？丢失的点进不进分母？助手每轮问一到三个相关问题，用模拟数据展示差异，并把预测与实际导出核对。未定的规则只作试算。没有有效点时比例应为空，有有效点却没有命中时才是零。</p>
+      </details>
+      <details>
+        <summary>可以用中文提问、拿英文报告吗？</summary>
+        <p>可以。新界面和报告默认英文。直接说「用中文问我，报告保留英文」，或要求给中英文两版。切换语言不会改变实验材料、试次编号、单位、原始值和计算口径。</p>
+      </details>
+      <details>
+        <summary>我的研究会被公开吗？</summary>
+        <p>安装不会授权公开。请将录像和未公开结果保留在获准使用的存储环境。只有取得明确授权并通过隐私和证据核查，助手才能提交可复用的通用改动。查看 <a href="../zh/pr/">PR 规范</a>。</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>GazeKit · 使用 MIT 许可开源</span>
+  <div>
+    <a href="../zh/pr/">PR 规范</a>
+    <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/README.zh-CN.md">研究者指南</a>
+    <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/AGENTS.md">组件组装说明</a>
+    <a href="https://github.com/lllleolin-max/GazeKit">GitHub ↗</a>
+  </div>
+</footer>
+</body>
+</html>

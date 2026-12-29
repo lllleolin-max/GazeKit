@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Give a coding assistant such as Codex two messages. Install the skill once, then describe your idea. You can start without a device or participant data.">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>GazeKit · Build an eye-tracking tool</title>
+  <link rel="canonical" href="https://lllleolin-max.github.io/GazeKit/">
+  <link rel="alternate" hreflang="en" href="https://lllleolin-max.github.io/GazeKit/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lllleolin-max.github.io/GazeKit/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://lllleolin-max.github.io/GazeKit/">
+  <link rel="icon" type="image/svg+xml" href="./eye.svg">
+  <link rel="stylesheet" href="./guide.css">
+  <script src="./guide.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M2 18Q21-7 40 18Q21 43 2 18Z" stroke="#096657" stroke-width="2.8"/><circle cx="21" cy="18" r="8" fill="#096657"/><circle cx="24" cy="15" r="2.65" fill="#f7f8f4"/></svg>GazeKit</a>
+  <div class="links">
+    <a href="./pr/">PR guide</a>
+    <a href="https://github.com/lllleolin-max/GazeKit">GitHub<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <nav aria-label="Language / 语言" class="locale">
+      <a lang="en" hreflang="en" href="./" aria-current="page">English</a>
+      <a lang="zh-CN" hreflang="zh-CN" href="./zh/">简体中文</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="tag">Researcher guide</div>
+      <h1 id="title">Build your own eye-tracking tool</h1>
+      <p class="lead">Give a coding assistant such as Codex two messages. Install the skill once, then describe your idea. You can start without a device or participant data.</p>
+    </div>
+    <figure>
+      <div class="figure-label"><span>Which samples hit “river”?</span><span>5 simulated samples</span></div>
+      <svg class="plot" viewBox="0 0 420 105" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="131" y="18" width="136" height="70" rx="12" fill="#1e574a" stroke="#c7ee8b" stroke-dasharray="4 5" stroke-width="1.4"/>
+  <g fill="#fafdf3" font-size="39" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" lang="en">
+    <text x="69" y="66">The</text><text x="199" y="66">river</text><text x="344" y="66">flows</text>
+  </g>
+  <g fill="none" stroke-width="1.4">
+    <path d="M57 24 L161 41 L225 70 L364 36" stroke="#a5cabc" stroke-dasharray="3 4" opacity=".55"/>
+    <g stroke="#b9e2d6"><circle cx="57" cy="24" r="10"/><circle cx="364" cy="36" r="10"/></g>
+    <g stroke="#dbf6a0"><circle cx="161" cy="41" r="12"/><circle cx="225" cy="70" r="12"/></g>
+  </g>
+  <g fill="#a9dccc"><circle cx="57" cy="24" r="4.5"/><circle cx="364" cy="36" r="4.5"/></g>
+  <g fill="#dbf6a0"><circle cx="161" cy="41" r="5.6"/><circle cx="225" cy="70" r="5.6"/></g>
+</svg>
+      <div class="numbers">
+        <output id="share" aria-live="polite">2 / 4 = 50%</output>
+        <button id="compare" hidden type="button" aria-controls="share caption"></button>
+      </div>
+      <figcaption id="caption" aria-live="polite">Two hits, two misses and one lost sample. Here we divide by the four valid samples.</figcaption>
+      <noscript>Including the lost sample would give 2 / 5 = 40%.</noscript>
+    </figure>
+  </section>
+  <div class="cards">
+    <article>
+      <div class="steps"><span class="count">01</span><h2>Install GazeKit once</h2></div>
+      <div class="prompt" tabindex="0" id="install">Install this GazeKit skill for my account across projects.
+<span class="url">https://github.com/lllleolin-max/GazeKit/tree/6159cfa0e9d0946c72b80743d68775178cee76a7/skills/gazekit</span>
+Enable automatic matching for eye-tracking projects. Preserve my edits, check the catalog and test bilingual reports with simulated data. Do not access my study data or publish anything.</div>
+      <div class="row">
+        <p class="hint"><a href="https://github.com/lllleolin-max/GazeKit/pull/1">Skill preview</a> · Already installed? Skip ahead.</p>
+        <button type="button" hidden class="copy" data-copy="install" data-done="Paste this message into your coding assistant." aria-describedby="notice-install"><svg width="17" height="17" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3.5 13H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h8.5A1.5 1.5 0 0 1 13 3v.5"/></svg><span>Copy setup</span></button>
+      </div>
+      <div role="status" class="status" id="notice-install"></div>
+    </article>
+    <article>
+      <div class="steps"><span class="count">02</span><h2>Describe your idea</h2></div>
+      <div class="prompt" tabindex="0" id="idea">I want to know how often readers look at a target word. Build a small app I can try with practice data. Show one row per trial and count missing samples separately.
+
+Ask me about choices that affect the result. Show me a mistake your tests can catch and check the exported table. Give me English and Chinese reports.</div>
+      <div class="row">
+        <p class="hint">Replace this example with your question.</p>
+        <button type="button" hidden class="copy" data-copy="idea" data-done="Paste the example and adapt it to your study." aria-describedby="notice-idea"><svg width="17" height="17" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3.5 13H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h8.5A1.5 1.5 0 0 1 13 3v.5"/></svg><span>Copy example</span></button>
+      </div>
+      <div role="status" class="status" id="notice-idea"></div>
+    </article>
+  </div>
+  <section class="guides">
+    <div>
+      <div class="tag">Questions</div>
+      <h2>What happens next?</h2>
+      <p>Your assistant checks the <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/docs/PYTHON.md#choose-a-component">11 reusable components</a>, builds what’s missing and shows you a working example.</p>
+    </div>
+    <div>
+      <details>
+        <summary>How do I know the skill is installed?</summary>
+        <p>A skill gives your assistant instructions and tools. Use an assistant that can create files and run programs. Ask it to confirm it can read the catalog and run a practice example. If needed, start a new conversation and add <code>$gazekit</code> to your request.</p>
+      </details>
+      <details>
+        <summary>What if my assistant needs a folder?</summary>
+        <p>Download the <a href="https://github.com/lllleolin-max/GazeKit/archive/6159cfa0e9d0946c72b80743d68775178cee76a7.zip">source ZIP for this preview</a>, extract it and choose the <code>skills/gazekit</code> folder containing <code>SKILL.md</code>. For ZIP-only importers, compress just that folder. This guide uses the <a href="https://github.com/lllleolin-max/GazeKit/tree/6159cfa0e9d0946c72b80743d68775178cee76a7/skills/gazekit">preview at 6159cfa</a>. The earlier Skill 1.0 download predates bilingual reports.</p>
+      </details>
+      <details>
+        <summary>Which choices should the assistant check with me?</summary>
+        <p>If a word moves, should the count follow the word or the screen position? If tracking is lost, which samples belong in the denominator? The assistant asks one to three questions at a time, shows alternatives with invented data and checks the export against a prediction. Unresolved choices stay provisional. A trial with no valid samples has an undefined share. A valid trial with no hits can have a true zero.</p>
+      </details>
+      <details>
+        <summary>Can I ask in Chinese and get an English report?</summary>
+        <p>Yes. New interfaces and reports default to English. Say “Ask me in Chinese and keep the report in English” or ask for both copies. Switching languages preserves stimuli, trial IDs, units, raw values and measurement rules.</p>
+      </details>
+      <details>
+        <summary>Will my study be shared?</summary>
+        <p>Installing the skill gives no permission to publish. Keep recordings and unpublished results in approved storage. The agent can propose a reusable improvement only after permission, privacy and evidence checks. Read the <a href="./pr/">PR guide</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>GazeKit · Open source under the MIT license</span>
+  <div>
+    <a href="./pr/">PR guide</a>
+    <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/README.md">Researcher guide</a>
+    <a href="https://github.com/lllleolin-max/GazeKit/blob/6159cfa0e9d0946c72b80743d68775178cee76a7/AGENTS.md">For agents</a>
+    <a href="https://github.com/lllleolin-max/GazeKit">GitHub ↗</a>
+  </div>
+</footer>
+</body>
+</html>
