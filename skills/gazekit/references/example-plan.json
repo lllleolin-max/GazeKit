@@ -1,0 +1,28 @@
+{
+  "scope": "prototype",
+  "goal": "Illustrate valid-point share per trial with synthetic data only.",
+  "decisions": [
+    {
+      "id": "denominator",
+      "state": "explicit",
+      "rule": "Include all valid points, including points outside the words. Missing gaze is not a miss.",
+      "basis": "Illustrative fixture only. Replace with actual researcher instructions."
+    }
+  ],
+  "cases": [
+    {
+      "id": "left_share",
+      "risk": "Using every row would dilute the valid-point share.",
+      "fixture": "Two valid left hits, one valid right hit, one valid outside point and one missing point. Output a fraction.",
+      "expected": 0.5,
+      "rival": 0.4
+    },
+    {
+      "id": "all_missing",
+      "risk": "Missing gaze could be misreported as zero attention.",
+      "fixture": "Two input rows with no usable gaze. Report the share as null.",
+      "expected": null,
+      "rival": 0
+    }
+  ]
+}
